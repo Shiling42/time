@@ -51,7 +51,7 @@
   <text x="836" y="131" font-size="12.5" fill="#fbe3cc" text-anchor="end">Shiling42/time · 公开</text>
   <g font-size="13.5" fill="#33404d">
     <rect x="484" y="160" width="352" height="30" rx="8" fill="#fff" stroke="#efcfaa"/>
-    <text x="496" y="180" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="12" fill="#9a4d0c">1993/ 1997/ 2007/ 2012/ future/</text>
+    <text x="496" y="180" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="12" fill="#9a4d0c">1981/ 1985/ … 2012/ future/</text>
     <text x="740" y="180">各站的外观</text>
     <rect x="484" y="196" width="352" height="30" rx="8" fill="#fff" stroke="#efcfaa"/>
     <text x="496" y="216" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="13" fill="#9a4d0c">core.js · 2007/aero.js</text>

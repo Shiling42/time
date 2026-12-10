@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- 1985: the site as the lab's own bulletin board system (BBS), before the web. One dialled its
+     number with a modem; the welcome screen came down the line at 1200 baud, eighty columns of
+     amber characters on a monochrome screen (forty on a narrow screen, as home computers had), and
+     a menu of keys led on. app.js reads the site's content.json at each visit and keeps its words
+     to the characters such a terminal could show (no Chinese). The time machine is a small booth of
+     characters in the corner of the menu, with no word beside it (the key T calls it too); the link
+     #tm is laid over it when it leaves, so that the site's flight starts from there. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Shiling Liang Lab BBS</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='4' fill='%23120c06'/%3E%3Crect x='7' y='6' width='10' height='12' fill='%23ffb84a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<div class="crt" id="crt"><pre id="screen"></pre><pre id="status"></pre></div>
+<pre id="capture" hidden></pre>
+<a id="tm" class="tm" href="/time/" tabindex="-1" aria-label="Time machine"></a>
+<noscript><p class="nojs">This page needs JavaScript to show its contents. <a href="/">Go to the group's home page</a>.</p></noscript>
+</body>
+</html>

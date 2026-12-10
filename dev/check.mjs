@@ -16,7 +16,8 @@
 //   - a text of content.json (or a friend's name) is missing from a year's page, the page shows
 //     "undefined" or its own message that the content could not be read, or its time machine is
 //     not wired; a year that shows no content by design (NO_CONTENT: the far future) must show
-//     its answer instead;
+//     its answer instead; a year of plain characters before the web (PLAIN: 1981, 1985) is
+//     checked for the part of the content it shows, as such a terminal printed it;
 //   - a file the years load from the site cannot be fetched.
 // A year is opened as /time/<year>/?all, which puts every section and every entry on one page.
 // Exit status 2: it could not run (no Chrome, no preview). Needs Node 18 or later and Chrome.
@@ -164,7 +165,7 @@ try {
   if (C.group.recruiting) add("group.recruiting", C.group.recruiting);
   add("research.intro", C.research.intro_html);
   for (const l of C.research.lines) { add(`research ${l.id}`, l.title); add(`research ${l.id} question`, l.question); add(`research ${l.id} text`, l.text_html); }
-  for (const n of C.research.next || []) { add("research next", n.title); add("research next", n.text); }
+  for (const n of C.research.next || []) { add("next research", n.title); add("next research", n.text); }
   for (const p of C.publications) {
     add(`paper ${p.id} title`, p.title); add(`paper ${p.id} authors`, p.authors_html);
     add(`paper ${p.id} venue`, p.venue_html); add(`paper ${p.id} summary`, p.summary_html);
@@ -186,7 +187,7 @@ try {
   for (const x of pi.positions) { add("pi position", x.role); add("pi position", x.org); }
   if (!C.people.members.length) add("members_note", C.people.members_note);
   add("join.title", C.join.title); add("join.intro", C.join.intro); add("join.intro_zh", C.join.intro_zh);
-  for (const o of C.join.openings) { add(`opening ${o.id}`, o.title); add(`opening ${o.id}`, o.summary_html); add(`opening ${o.id}`, o.looking_for_html); }
+  for (const o of C.join.openings) { add(`opening ${o.id}`, o.title); add(`opening ${o.id} summary`, o.summary_html); add(`opening ${o.id} looking for`, o.looking_for_html); }
   for (const sec of C.others.sections) { add("others", sec.title); for (const it of sec.items) { add(`others ${sec.id}`, it.title); add(`others ${sec.id}`, it.desc_html); } }
   for (const a of C.gallery) add("gallery", a.title);
   for (const l of LINKS) add("friends' link", l.name);
@@ -196,6 +197,17 @@ try {
   // the stops that show none of the content by design: the future answers every question with
   // 42, and with ?all it shows that answer at once (future/app.js)
   const NO_CONTENT = new Set(["future"]);
+  // the years of plain characters, before the web: their terminals showed no Chinese and printed
+  // quotes and dashes plainly, and they show a part of the content, the texts PLAIN_SHOWS names;
+  // those must be on the page as such a terminal shows them (plain(), as their app.js; any case, and
+  // without spaces, since these pages wrap lines and print "<em>a</em>, b" as "a, b")
+  const PLAIN = new Set(["1981", "1985"]);
+  const PLAIN_SHOWS = [/^site\.title$/, /^research [^ ]+$/, /^research [^ ]+ question$/, /^paper .+ title$/, /^news \d+$/,
+    /^talk \d+ title$/, /^talk \d+ speaker$/, /^opening [^ ]+$/, /^pi name$/, /^pi email$/, /^group\.email$/];
+  const plain = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[\u2018\u2019\u2032]/g, "'").replace(/[\u201c\u201d\u2033]/g, '"')
+    .replace(/\u2013/g, "-").replace(/\u2014/g, "--").replace(/\u2026/g, "...").replace(/\u00d7/g, "x").replace(/\u00b7/g, "-")
+    .replace(/[\u00a0\u2009\u202f]/g, " ").replace(/[^\x20-\x7e]/g, "").replace(/\(\s*\)/g, "").replace(/\s+/g, "").toLowerCase();
   // the year a stop's time machine flies from: its folder's name, or for future/ its year in eras
   const yearOf = (d) => (/^\d{4}$/.test(d) ? d : String(((C.eras || []).find((e) => e.url === `/time/${d}/`) || {}).year || ""));
   // what a year shows when it could not read the content
@@ -210,13 +222,16 @@ try {
     console.log(y);
     if (!/<\/html>\s*$/i.test(dom)) { fail(`${y}: the page could not be opened (${run.error ? run.error.message : "status " + run.status})`); continue; }
     const page = words(dom.replace(/<(script|style|svg)[\s\S]*?<\/\1>/gi, " "));
-    const asks = NO_CONTENT.has(y) ? [] : NO_FRIENDS.has(y) ? want.filter(([label]) => label !== "friends' link") : want;
-    const missing = asks.filter(([, w]) => !page.includes(w));
+    const asks = NO_CONTENT.has(y) ? [] : PLAIN.has(y) ? want.filter(([label]) => PLAIN_SHOWS.some((re) => re.test(label)))
+      : NO_FRIENDS.has(y) ? want.filter(([label]) => label !== "friends' link") : want;
+    const seen = PLAIN.has(y) ? page.toLowerCase().replace(/\s+/g, "") : page;
+    const missing = asks.filter(([, w]) => !seen.includes(PLAIN.has(y) ? plain(w) : w));
+    const what = PLAIN.has(y) ? "texts of content.json, as a terminal of the time shows them," : `texts of content.json${NO_FRIENDS.has(y) ? "" : " and the friends' links"}`;
     if (NO_CONTENT.has(y)) {
       if (/<p\b[^>]*\bid="answer"[^>]*>\s*42\s*<\/p>/.test(dom)) console.log("  ok    no content, by design; it gives its answer, 42");
       else fail(`${y}: with ?all the page should show its answer, 42, and does not (see ${y}/app.js)`);
-    } else if (missing.length) fail(`${y}: ${missing.length} of ${asks.length} texts of content.json${NO_FRIENDS.has(y) ? "" : " and the friends' links"} are missing from the page`);
-    else console.log(`  ok    ${asks.length}/${asks.length} texts of content.json${NO_FRIENDS.has(y) ? "" : " and the friends' links"} are on the page`);
+    } else if (missing.length) fail(`${y}: ${missing.length} of ${asks.length} ${what} are missing from the page`);
+    else console.log(`  ok    ${asks.length}/${asks.length} ${what} are on the page`);
     for (const [label, w] of missing.slice(0, 30)) console.log(`        missing  ${label}: ${w.slice(0, 100)}${w.length > 100 ? "…" : ""}`);
     if (missing.length > 30) console.log(`        … and ${missing.length - 30} more`);
     const u = page.search(/\bundefined\b/);

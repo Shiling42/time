@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- 1981: the site before the web, on the department's time-sharing computer. Anyone at a terminal
+     could type "finger shiling" and read the lab head's plan; the plan points to files in his
+     directory (research, papers, news, seminar, openings), each read with "cat". The terminal prints
+     on fan-fold paper, a character at a time, and the sheet feeds up out of the printer (eighty
+     columns, or forty on a narrow screen). app.js reads the site's content.json at each visit and
+     keeps its words to plain characters (no Chinese). The prompt's line is a text field, so the keys
+     work as they do today. The time machine is a small booth drawn in characters at the end of the
+     plan; "time machine" typed at the prompt prints a large one, which a click (or "go") sets off. The link
+     #tm is laid over a booth when it leaves, so that the site's flight starts from there. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>physics</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='2' width='18' height='20' rx='1.5' fill='%23f5f1e6'/%3E%3Cpath d='M7 8h10M7 12h8M7 16h10' stroke='%232a2b33' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<div class="feed" id="feed"><div class="paper" id="paper"></div></div>
+<div class="printer" aria-hidden="true"></div>
+<a id="tm" class="tm" href="/time/" tabindex="-1" aria-label="Time machine"></a>
+<noscript><p class="nojs">This page needs JavaScript to show its contents. <a href="/">Go to the group's home page</a>.</p></noscript>
+</body>
+</html>

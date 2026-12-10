@@ -1,0 +1,52 @@
+/* 1985: a monochrome monitor in amber (index.html). --cols is 80, or 40 on a narrow screen (app.js);
+   the type is as large as lets the columns and 25 rows fit the window. The html's colour is the
+   stop's sky in the site's _data/eras.yml. */
+
+:root {
+  --amber: #ffb84a;
+  --bg: #0b0805;
+  --cols: 80;
+  --mono: "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace;
+  --fs: min(calc(92vw / (var(--cols) * 0.6075 + 3)), calc(84vh / 31.5));   /* the columns and the frame's padding */
+}
+html, body { margin: 0; height: 100%; background: #040302; }
+body { display: grid; place-items: center; overflow: hidden; }
+.crt {
+  position: relative; padding: calc(var(--fs) * 1.2) calc(var(--fs) * 1.5); border-radius: calc(var(--fs) * 0.9);
+  background: radial-gradient(120% 90% at 50% 45%, #19110a 0%, var(--bg) 58%, #060403 100%);
+  box-shadow: 0 0 0 1px #1c140c, inset 0 0 calc(var(--fs) * 3) rgba(0, 0, 0, 0.85);
+}
+.crt::after {                                   /* the lines of the tube, faint */
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.22) 0 1px, transparent 1px 3px);
+}
+pre {
+  margin: 0; white-space: pre; font: 400 var(--fs)/1.22 var(--mono); color: var(--amber);
+  text-shadow: 0 0 0.05em rgba(255, 205, 120, 0.9), 0 0 0.45em rgba(255, 150, 30, 0.32);
+}
+#status { margin-top: calc(var(--fs) * 0.45); background: #c98a2c; color: #120c06; text-shadow: none; }
+.cur { background: var(--amber); color: var(--bg); text-shadow: none; animation: blink 1.06s steps(1) infinite; }
+@keyframes blink { 50% { background: transparent; color: var(--amber); } }
+[data-tag] { cursor: pointer; }
+[data-tag]:hover { background: rgba(255, 184, 74, 0.17); }
+
+/* the booth leaves: the screen fades as a phosphor does, the booth burns bright, and then its
+   characters give way to the site's booth, which the flight draws in their place */
+#screen { transition: color 0.45s ease, text-shadow 0.45s ease; }
+#screen.leaving { color: rgba(255, 184, 74, 0.14); text-shadow: none; }
+#screen.leaving .cur { animation: none; background: transparent; }
+#screen.leaving [data-tag="booth"] { color: #fff4dc; text-shadow: 0 0 0.12em #ffd28a, 0 0 0.6em rgba(255, 160, 40, 0.9), 0 0 1.4em rgba(255, 140, 20, 0.6); }
+#screen.gone [data-tag="booth"] { visibility: hidden; }
+.tm { position: fixed; left: 0; top: 0; width: 0; height: 0; color: var(--amber); pointer-events: none; }
+.nojs { position: fixed; top: 30%; left: 50%; transform: translateX(-50%); width: min(34em, 86vw); margin: 0;
+  color: var(--amber); font: 400 16px/1.5 var(--mono); }
+.nojs a { color: inherit; }
+
+/* ?all: the whole session at once, as a caller saved it to a file */
+#capture { padding: 2em; height: 100%; box-sizing: border-box; overflow: auto; font-size: 14px; }
+body.all { display: block; overflow: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cur { animation: none; }
+  #screen { transition: none; }
+}
