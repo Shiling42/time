@@ -62,6 +62,10 @@ const words = (html) => String(html ?? "")
 // ---------------------------------------------------------------- the preview
 const freePort = () => new Promise((ok) => { const s = createServer(); s.listen(0, () => { const p = s.address().port; s.close(() => ok(p)); }); });
 const answers = (url) => fetch(url).then((r) => r.ok).catch(() => false);
+// a request that is tried again once when the connection fails: while Chrome renders a year
+// (spawnSync, below) nothing else runs, and the preview may close a connection that Node then
+// reuses. A missing file still fails: it answers, with an error status.
+const request = (url, init) => fetch(url, init).catch(() => new Promise((ok) => setTimeout(ok, 300)).then(() => fetch(url, init)));
 let server = null;
 let BASE = (GIVEN || "").replace(/\/$/, "");
 if (!BASE) {
@@ -230,13 +234,13 @@ try {
   console.log("files the years load");
   const files = ["/assets/js/modules/timemachine.js", "/assets/js/lib/timeflight.js", "/assets/js/figures/machines.js", "/assets/fonts/fonts.css", "/assets/img/favicon.svg"];
   if (YEARS.includes("2007")) {
-    const music = await fetch(BASE + "/time/2007/music/list.json").then((r) => (r.ok ? r.json() : [])).catch(() => []);
+    const music = await request(BASE + "/time/2007/music/list.json").then((r) => (r.ok ? r.json() : [])).catch(() => []);
     if (!music.length) fail("2007: the music box's list (2007/music/list.json) could not be read");
     files.push(...music.map((p) => "/time/2007/music/" + p.file));
   }
   const before5 = problems.length;
   for (const f of files) {
-    const r = await fetch(BASE + f, { method: "HEAD" }).catch(() => ({ ok: false, status: "no answer" }));
+    const r = await request(BASE + f, { method: "HEAD" }).catch(() => ({ ok: false, status: "no answer" }));
     if (!r.ok) fail(`cannot fetch ${f} (HTTP ${r.status})${f.startsWith("/assets/") ? ": the site moved or renamed it; the years load it at this address" : ""}`);
   }
   if (problems.length === before5) console.log(`  ok    ${files.length} files: the site's time machine, flight, figure, fonts and icon${YEARS.includes("2007") ? ", and the music" : ""}`);
