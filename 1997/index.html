@@ -1,0 +1,46 @@
+<!doctype html>
+<!-- 1997: the site as a research group's home page of 1997, the kind a physics group kept on its
+     department's server (research/1997-academic.md has the evidence), shown in a browser window of
+     that year in the desktop window of the time (research/period-chrome.md): title bar, menus, a toolbar of
+     labelled buttons, "Location:", an activity square, and a status bar that reports the transfer.
+     The frame is decoration, hidden from screen readers; the page inside is ordinary HTML. The
+     page holds none of the site's content: app.js reads it through ../core.js at each visit. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Shiling Liang Lab</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath d='M2 1h12v8l-6 6-6-6z' fill='%23000080'/%3E%3Cpath d='M3 2h10v6.6L8 13.6 3 8.6z' fill='%23c8a000'/%3E%3Cpath d='M4 3h8v5.2L8 12.2 4 8.2z' fill='%23000080'/%3E%3Cpath d='M7 4h2v6H7zM5 6h6v2H5z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script>
+  // the arrival (app.js) starts from the window's own grey, so set it before the first paint
+  try {
+    var q = !/(?:^|[?&])all(?:[=&]|$)/.test(location.search), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (q && !still && (sessionStorage.getItem("tm-arrival") || !sessionStorage.getItem("time-1997-seen"))) document.documentElement.className = "pre busy";
+  } catch (e) {}
+</script>
+</head>
+<body>
+<div class="win">
+  <div class="chrome" aria-hidden="true">
+    <div class="titlebar"><span class="appicon"></span><span class="wintitle" id="wintitle">Shiling Liang Lab</span><span class="caps"><i class="min"></i><i class="max"></i><i class="x"></i></span></div>
+    <div class="menubar"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>V</u>iew</span><span><u>G</u>o</span><span><u>B</u>ookmarks</span><span><u>O</u>ptions</span><span><u>D</u>irectory</span><span><u>W</u>indow</span><span class="help"><u>H</u>elp</span></div>
+    <div class="tools">
+      <div class="toolbar" id="toolbar"></div>
+      <div class="locrow"><span class="lab">Location:</span><span class="loc" id="loc">http://</span></div>
+      <div class="throb" id="throb"><svg viewBox="0 0 40 40"><g fill="none" stroke="#fff" stroke-width="1.6"><g class="orbit"><ellipse cx="20" cy="20" rx="13" ry="4.6"/><circle cx="33" cy="20" r="1.6" fill="#ff0" stroke="none"/></g><g class="orbit o2"><ellipse cx="20" cy="20" rx="13" ry="4.6" transform="rotate(60 20 20)"/></g><g class="orbit o3"><ellipse cx="20" cy="20" rx="13" ry="4.6" transform="rotate(-60 20 20)"/></g></g><circle cx="20" cy="20" r="2.6" fill="#ffc800"/></svg></div>
+    </div>
+  </div>
+  <main class="doc" id="doc" tabindex="-1">
+    <div id="page">
+      <div id="views"></div>
+      <div id="sign"></div>
+    </div>
+  </main>
+  <div class="statusbar" aria-hidden="true"><span class="key"></span><span class="msg" id="msg">&nbsp;</span><span class="prog" id="prog"><i></i></span><span class="mail"></span></div>
+</div>
+<noscript><p style="position:fixed;top:120px;left:20px;background:#fff;padding:8px">This page needs JavaScript to show its contents. <a href="/">Go to the group's home page</a>.</p></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

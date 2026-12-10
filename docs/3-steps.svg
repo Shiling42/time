@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 650" width="880" height="650" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei',sans-serif">
+  <title>改完以后怎么做：只改内容、改某一年的外观或清单、改 content.json 的字段，三种情况的步骤</title>
+  <defs>
+    <filter id="sh" x="-4%" y="-8%" width="108%" height="124%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.8" flood-color="#2b2b2b" flood-opacity=".08"/></filter>
+    <symbol id="ok" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9.5" fill="#3c8d5a"/><path d="M5.6 10.2 8.6 13.1 14.4 7.2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="down" viewBox="0 0 16 10"><path d="M1 1h14L8 9z" fill="#b9c0c9"/></symbol>
+  </defs>
+
+  <rect x=".75" y=".75" width="878.5" height="648.5" rx="18" fill="#fbfaf7" stroke="#e2ded3" stroke-width="1.5"/>
+
+  <rect x="30" y="26" width="52" height="28" rx="6" fill="#33404d"/>
+  <text x="56" y="45.5" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">图 3</text>
+  <text x="96" y="47" font-size="23" font-weight="700" fill="#26303a">改完以后怎么做</text>
+  <text x="30" y="82" font-size="14.5" fill="#5b6470">按改的地方分三种情况，每种从上往下做。不知道属于哪种，先看图 2；加一年或去掉一年，看下文。</text>
+
+  <!-- column heads -->
+  <g filter="url(#sh)">
+    <rect x="30" y="100" width="264" height="50" rx="12" fill="#2f6db5"/>
+    <rect x="308" y="100" width="264" height="50" rx="12" fill="#d4782a"/>
+    <rect x="586" y="100" width="264" height="50" rx="12" fill="#c43c2f"/>
+  </g>
+  <g font-weight="700" text-anchor="middle">
+    <circle cx="56" cy="125" r="15" fill="#fff"/><text x="56" y="131" font-size="17" fill="#2f6db5">A</text>
+    <circle cx="334" cy="125" r="15" fill="#fff"/><text x="334" y="131" font-size="17" fill="#d4782a">B</text>
+    <circle cx="612" cy="125" r="15" fill="#fff"/><text x="612" y="131" font-size="17" fill="#c43c2f">C</text>
+  </g>
+  <g fill="#fff">
+    <text x="80" y="122" font-size="15.5" font-weight="700">只改内容</text>
+    <text x="80" y="140" font-size="12" fill="#dbe7f7">最常见，例如加一篇论文</text>
+    <text x="358" y="122" font-size="15.5" font-weight="700">改某一年的样子、链接、音乐</text>
+    <text x="358" y="140" font-size="12" fill="#fbe3cc">只动 time 仓库</text>
+    <text x="636" y="122" font-size="15.5" font-weight="700">改 content.json 的字段</text>
+    <text x="636" y="140" font-size="12" fill="#f6d3cf">改名或删除，两个仓库一起</text>
+  </g>
+
+  <!-- A -->
+  <g filter="url(#sh)">
+    <rect x="30" y="166" width="264" height="58" rx="10" fill="#fff" stroke="#c6d8f0"/>
+    <rect x="30" y="244" width="264" height="58" rx="10" fill="#fff" stroke="#c6d8f0"/>
+    <rect x="30" y="322" width="264" height="58" rx="10" fill="#fff" stroke="#c6d8f0"/>
+    <rect x="30" y="400" width="264" height="58" rx="10" fill="#e9f5ec" stroke="#3c8d5a" stroke-width="1.5"/>
+  </g>
+  <use href="#down" x="154" y="228" width="16" height="10"/><use href="#down" x="154" y="306" width="16" height="10"/><use href="#down" x="154" y="384" width="16" height="10"/>
+  <g font-size="14.5" font-weight="700" fill="#26303a">
+    <circle cx="54" cy="195" r="13" fill="#2f6db5"/><text x="54" y="200" font-size="13" fill="#fff" text-anchor="middle">1</text>
+    <text x="78" y="190">改主站的数据</text>
+    <circle cx="54" cy="273" r="13" fill="#2f6db5"/><text x="54" y="278" font-size="13" fill="#fff" text-anchor="middle">2</text>
+    <text x="78" y="268">照常检查主站</text>
+    <circle cx="54" cy="351" r="13" fill="#2f6db5"/><text x="54" y="356" font-size="13" fill="#fff" text-anchor="middle">3</text>
+    <text x="78" y="346">推送主站</text>
+    <use href="#ok" x="42" y="417" width="24" height="24"/>
+    <text x="78" y="424" fill="#2f6b45">1–2 分钟后全都是新的</text>
+  </g>
+  <g font-family="'SF Mono',Menlo,Consolas,monospace" font-size="12" fill="#1d4f8f">
+    <text x="78" y="210">_data/  _config.yml  _posts/</text>
+    <text x="78" y="288">tools/check_site.py</text>
+    <text x="78" y="366">git push</text>
+  </g>
+  <text x="78" y="444" font-size="12.5" fill="#3f6b4f">time 仓库什么都不用做</text>
+
+  <!-- A: a tip -->
+  <rect x="30" y="478" width="264" height="136" rx="10" fill="#fff6c8" stroke="#e2b93b" stroke-width="1.2"/>
+  <rect x="42" y="490" width="52" height="20" rx="5" fill="#e2a91b"/>
+  <text x="68" y="504.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">小提示</text>
+  <g font-size="13" fill="#4d3b00">
+    <text x="42" y="532">四个年代读的是线上的 content.json，</text>
+    <text x="42" y="551">所以主站推送以前，它们上看不到</text>
+    <text x="42" y="570">这次改动。想先在本机看，把主站</text>
+    <text x="42" y="589">构建到 _site，再用 C 的第 3 步。</text>
+  </g>
+
+  <!-- B -->
+  <g filter="url(#sh)">
+    <rect x="308" y="166" width="264" height="58" rx="10" fill="#fff" stroke="#efcfaa"/>
+    <rect x="308" y="244" width="264" height="58" rx="10" fill="#fff" stroke="#efcfaa"/>
+    <rect x="308" y="322" width="264" height="58" rx="10" fill="#fff" stroke="#efcfaa"/>
+    <rect x="308" y="400" width="264" height="58" rx="10" fill="#fff" stroke="#efcfaa"/>
+    <rect x="308" y="478" width="264" height="58" rx="10" fill="#e9f5ec" stroke="#3c8d5a" stroke-width="1.5"/>
+  </g>
+  <use href="#down" x="432" y="228" width="16" height="10"/><use href="#down" x="432" y="306" width="16" height="10"/><use href="#down" x="432" y="384" width="16" height="10"/><use href="#down" x="432" y="462" width="16" height="10"/>
+  <g font-size="14.5" font-weight="700" fill="#26303a">
+    <circle cx="332" cy="195" r="13" fill="#d4782a"/><text x="332" y="200" font-size="13" fill="#fff" text-anchor="middle">1</text>
+    <text x="356" y="190">改 time 仓库的文件</text>
+    <circle cx="332" cy="273" r="13" fill="#d4782a"/><text x="332" y="278" font-size="13" fill="#fff" text-anchor="middle">2</text>
+    <text x="356" y="268">在本机预览</text>
+    <circle cx="332" cy="351" r="13" fill="#d4782a"/><text x="332" y="356" font-size="13" fill="#fff" text-anchor="middle">3</text>
+    <text x="356" y="346">打开浏览器看效果</text>
+    <circle cx="332" cy="429" r="13" fill="#d4782a"/><text x="332" y="434" font-size="13" fill="#fff" text-anchor="middle">4</text>
+    <text x="356" y="424">核对内容和文件</text>
+    <use href="#ok" x="320" y="495" width="24" height="24"/>
+    <text x="356" y="502" fill="#2f6b45">推送 time，1–2 分钟后上线</text>
+  </g>
+  <text x="356" y="210" font-size="12.5" fill="#6b5a4a">某一年的文件夹、友情链接或音乐</text>
+  <g font-family="'SF Mono',Menlo,Consolas,monospace" font-size="12" fill="#9a4d0c">
+    <text x="356" y="288">node dev/serve.mjs</text>
+    <text x="356" y="366">localhost:4820/time/</text>
+    <text x="356" y="444">node dev/check.mjs</text>
+    <text x="356" y="522">git push</text>
+  </g>
+  <rect x="308" y="556" width="264" height="58" rx="10" fill="#f3f1ec" stroke="#dcd8cd"/>
+  <text x="322" y="580" font-size="12.5" fill="#5b6470">每一年藏的时光机也画在那一年的</text>
+  <text x="322" y="599" font-size="12.5" fill="#5b6470">文件里，改它也按这一栏做。</text>
+
+  <!-- C -->
+  <g filter="url(#sh)">
+    <rect x="586" y="166" width="264" height="58" rx="10" fill="#fff" stroke="#efc1bb"/>
+    <rect x="586" y="244" width="264" height="58" rx="10" fill="#fff" stroke="#efc1bb"/>
+    <rect x="586" y="322" width="264" height="58" rx="10" fill="#fff" stroke="#efc1bb"/>
+    <rect x="586" y="400" width="264" height="58" rx="10" fill="#fff" stroke="#efc1bb"/>
+    <rect x="586" y="478" width="264" height="58" rx="10" fill="#fff" stroke="#efc1bb"/>
+    <rect x="586" y="556" width="264" height="58" rx="10" fill="#e9f5ec" stroke="#3c8d5a" stroke-width="1.5"/>
+  </g>
+  <use href="#down" x="710" y="228" width="16" height="10"/><use href="#down" x="710" y="306" width="16" height="10"/><use href="#down" x="710" y="384" width="16" height="10"/><use href="#down" x="710" y="462" width="16" height="10"/><use href="#down" x="710" y="540" width="16" height="10"/>
+  <g font-size="14.5" font-weight="700" fill="#26303a">
+    <circle cx="610" cy="195" r="13" fill="#c43c2f"/><text x="610" y="200" font-size="13" fill="#fff" text-anchor="middle">1</text>
+    <text x="634" y="190">主站改 content.json</text>
+    <circle cx="610" cy="273" r="13" fill="#c43c2f"/><text x="610" y="278" font-size="13" fill="#fff" text-anchor="middle">2</text>
+    <text x="634" y="268">time 改读它的脚本</text>
+    <circle cx="610" cy="351" r="13" fill="#c43c2f"/><text x="610" y="356" font-size="13" fill="#fff" text-anchor="middle">3</text>
+    <text x="634" y="346">用本地的主站预览</text>
+    <circle cx="610" cy="429" r="13" fill="#c43c2f"/><text x="610" y="434" font-size="13" fill="#fff" text-anchor="middle">4</text>
+    <text x="634" y="424">核对</text>
+    <circle cx="610" cy="507" r="13" fill="#c43c2f"/><text x="610" y="512" font-size="13" fill="#fff" text-anchor="middle">5</text>
+    <text x="634" y="502">先推主站</text>
+    <use href="#ok" x="598" y="573" width="24" height="24"/>
+    <text x="634" y="580" fill="#2f6b45">再推 time</text>
+  </g>
+  <text x="634" y="210" font-size="12.5" fill="#6b5a4a">在本机构建出 _site 文件夹</text>
+  <text x="634" y="288" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="12" fill="#a1342a">grep -rn 字段名 .</text>
+  <g font-family="'SF Mono',Menlo,Consolas,monospace" font-size="12" fill="#a1342a">
+    <text x="634" y="366">node dev/serve.mjs &lt;_site&gt;</text>
+    <text x="634" y="444">dev/check.mjs --site &lt;_site&gt;</text>
+  </g>
+  <text x="634" y="522" font-size="12.5" fill="#6b5a4a">等 content.json 上线（1–2 分钟）</text>
+  <text x="634" y="600" font-size="12.5" fill="#3f6b4f">反过来会有几分钟读不到新字段</text>
+</svg>

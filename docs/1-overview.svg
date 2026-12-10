@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 700" width="880" height="700" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei',sans-serif">
+  <title>全体图：内容只在主站改一次，四个年代每次打开时去主站读取</title>
+  <defs>
+    <filter id="sh" x="-4%" y="-6%" width="108%" height="118%"><feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#2b2b2b" flood-opacity=".09"/></filter>
+    <marker id="aBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 .5 10 5 0 9.5z" fill="#2f6db5"/></marker>
+    <marker id="aOrange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 .5 10 5 0 9.5z" fill="#d4782a"/></marker>
+    <marker id="aGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 .5 10 5 0 9.5z" fill="#8a93a0"/></marker>
+    <symbol id="repo" viewBox="0 0 24 24"><path d="M5 3.5h11.5a2 2 0 0 1 2 2v14.5H7a2 2 0 0 1-2-2z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M5 17.6a2 2 0 0 1 2-2h11.5" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M9 7.5h6M9 10.5h4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 12h17M12 3.5c-3 3-3 14 0 17M12 3.5c3 3 3 14 0 17" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+    <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4" fill="#3c8d5a"/><path d="M4 21c.6-5 3.8-7.6 8-7.6s7.4 2.6 8 7.6z" fill="#3c8d5a"/></symbol>
+  </defs>
+
+  <rect x=".75" y=".75" width="878.5" height="698.5" rx="18" fill="#fbfaf7" stroke="#e2ded3" stroke-width="1.5"/>
+
+  <!-- title -->
+  <rect x="30" y="26" width="52" height="28" rx="6" fill="#33404d"/>
+  <text x="56" y="45.5" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">图 1</text>
+  <text x="96" y="47" font-size="23" font-weight="700" fill="#26303a">全体图 · 内容只在主站改一次</text>
+  <text x="30" y="82" font-size="14.5" fill="#5b6470">四个年代自己不存主站的内容。每次有人打开其中一年，它就去主站读最新的 content.json。</text>
+
+  <!-- the site's repository -->
+  <g filter="url(#sh)">
+    <rect x="30" y="104" width="380" height="204" rx="14" fill="#eef4fc" stroke="#2f6db5" stroke-width="1.5"/>
+    <path d="M44 104h352a14 14 0 0 1 14 14v30H30v-30a14 14 0 0 1 14-14z" fill="#2f6db5"/>
+  </g>
+  <use href="#repo" x="44" y="114" width="24" height="24"/>
+  <text x="76" y="132" font-size="17" font-weight="700" fill="#fff">主站仓库</text>
+  <text x="396" y="131" font-size="12.5" fill="#dbe7f7" text-anchor="end">shiling42.github.io</text>
+  <g font-size="13.5" fill="#33404d">
+    <rect x="44" y="160" width="352" height="30" rx="8" fill="#fff" stroke="#c6d8f0"/>
+    <text x="56" y="180" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="13" fill="#1d4f8f">_data/*.yml</text>
+    <text x="178" y="180">论文、新闻、讲座、招生、成员</text>
+    <rect x="44" y="196" width="352" height="30" rx="8" fill="#fff" stroke="#c6d8f0"/>
+    <text x="56" y="216" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="13" fill="#1d4f8f">_data/eras.yml</text>
+    <text x="178" y="216">时光机的四站：年份、地址、颜色</text>
+    <rect x="44" y="232" width="352" height="30" rx="8" fill="#fff" stroke="#c6d8f0"/>
+    <text x="56" y="252" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="13" fill="#1d4f8f">assets/js/</text>
+    <text x="178" y="252">电话亭的飞行、主页的动图</text>
+    <rect x="44" y="268" width="352" height="30" rx="8" fill="#fff8d8" stroke="#e2b93b" stroke-width="1.5"/>
+    <text x="56" y="288" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="13" font-weight="700" fill="#8a5a00">content.json</text>
+    <text x="178" y="288">把全部内容整理成一份（自动生成）</text>
+  </g>
+
+  <!-- the time repository -->
+  <g filter="url(#sh)">
+    <rect x="470" y="104" width="380" height="204" rx="14" fill="#fdf3e7" stroke="#d4782a" stroke-width="1.5"/>
+    <path d="M484 104h352a14 14 0 0 1 14 14v30H470v-30a14 14 0 0 1 14-14z" fill="#d4782a"/>
+  </g>
+  <use href="#repo" x="484" y="114" width="24" height="24"/>
+  <text x="516" y="132" font-size="17" font-weight="700" fill="#fff">time 仓库</text>
+  <text x="836" y="131" font-size="12.5" fill="#fbe3cc" text-anchor="end">Shiling42/time · 公开</text>
+  <g font-size="13.5" fill="#33404d">
+    <rect x="484" y="160" width="352" height="30" rx="8" fill="#fff" stroke="#efcfaa"/>
+    <text x="496" y="180" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="13" fill="#9a4d0c">1993/ 1997/ 2007/ 2012/</text>
+    <text x="690" y="180">四个年代的外观</text>
+    <rect x="484" y="196" width="352" height="30" rx="8" fill="#fff" stroke="#efcfaa"/>
+    <text x="496" y="216" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="13" fill="#9a4d0c">core.js · 2007/aero.js</text>
+    <text x="690" y="216">读内容、排版</text>
+    <rect x="484" y="232" width="352" height="30" rx="8" fill="#fff" stroke="#efcfaa"/>
+    <text x="496" y="252" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="13" fill="#9a4d0c">links.json</text>
+    <text x="690" y="252">友情链接（各年共用）</text>
+    <rect x="484" y="268" width="352" height="30" rx="8" fill="#fff" stroke="#efcfaa"/>
+    <text x="496" y="288" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="13" fill="#9a4d0c">2007/music/</text>
+    <text x="690" y="288">音乐盒的四首曲子</text>
+  </g>
+
+  <!-- push and publish -->
+  <path d="M220 308v66" stroke="#8a93a0" stroke-width="2" marker-end="url(#aGray)"/>
+  <path d="M660 308v66" stroke="#8a93a0" stroke-width="2" marker-end="url(#aGray)"/>
+  <g font-size="12.5" fill="#4a5360" text-anchor="middle">
+    <rect x="96" y="326" width="248" height="26" rx="13" fill="#fff" stroke="#c5cbd3"/>
+    <text x="220" y="343.5">git push → GitHub Pages 自动发布</text>
+    <rect x="536" y="326" width="248" height="26" rx="13" fill="#fff" stroke="#c5cbd3"/>
+    <text x="660" y="343.5">git push → GitHub Pages 自动发布</text>
+  </g>
+
+  <!-- what is online -->
+  <g filter="url(#sh)">
+    <rect x="70" y="380" width="300" height="60" rx="10" fill="#fff" stroke="#2f6db5" stroke-width="1.5"/>
+    <rect x="510" y="380" width="300" height="60" rx="10" fill="#fff" stroke="#d4782a" stroke-width="1.5"/>
+  </g>
+  <use href="#globe" x="84" y="390" width="20" height="20" color="#2f6db5"/>
+  <text x="110" y="405" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="14" font-weight="700" fill="#1d4f8f">shilingliang.com</text>
+  <text x="110" y="428" font-size="13" fill="#4a5360">主站的各个页面 ＋ /content.json</text>
+  <use href="#globe" x="524" y="390" width="20" height="20" color="#d4782a"/>
+  <text x="550" y="405" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="14" font-weight="700" fill="#9a4d0c">shilingliang.com/time/</text>
+  <text x="550" y="428" font-size="13" fill="#4a5360">时刻表和四个年代（这时还是空的）</text>
+
+  <!-- the visitor's browser -->
+  <g filter="url(#sh)">
+    <rect x="160" y="484" width="560" height="150" rx="12" fill="#fff" stroke="#3c8d5a" stroke-width="1.5"/>
+    <path d="M172 484h536a12 12 0 0 1 12 12v20H160v-20a12 12 0 0 1 12-12z" fill="#e7f3ea"/>
+  </g>
+  <circle cx="178" cy="500" r="4.5" fill="#e06c5f"/><circle cx="193" cy="500" r="4.5" fill="#e8b84a"/><circle cx="208" cy="500" r="4.5" fill="#6cbf6f"/>
+  <rect x="228" y="491" width="300" height="18" rx="9" fill="#fff" stroke="#c4dcc9"/>
+  <text x="240" y="504.5" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="12" fill="#2f6b45">https://shilingliang.com/time/1997/</text>
+  <use href="#person" x="186" y="534" width="42" height="42"/>
+  <text x="207" y="596" font-size="13" fill="#2f6b45" text-anchor="middle">访客</text>
+  <g font-size="14" fill="#26303a">
+    <circle cx="268" cy="538" r="10" fill="#d4782a"/><text x="268" y="542.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+    <text x="286" y="543">载入这一年的外观</text><text x="410" y="543" font-size="12.5" fill="#8a93a0">来自 time 仓库</text>
+    <circle cx="268" cy="566" r="10" fill="#2f6db5"/><text x="268" y="570.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+    <text x="286" y="571">读取 /content.json，把内容填进页面</text>
+    <circle cx="268" cy="594" r="10" fill="#2f6db5"/><text x="268" y="598.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+    <text x="286" y="599">载入主站的时光机和动图</text><text x="450" y="599" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="12" fill="#8a93a0">timemachine.js · machines.js</text>
+  </g>
+  <text x="702" y="621" font-size="13.5" font-weight="700" fill="#2f6b45" text-anchor="end">＝ 主站的同一份内容，换上那一年的样子</text>
+
+  <!-- what the browser fetches -->
+  <path d="M660 440C660 462 640 470 610 482" fill="none" stroke="#d4782a" stroke-width="2" marker-end="url(#aOrange)"/>
+  <text x="672" y="466" font-size="12.5" font-weight="700" fill="#d4782a">①</text>
+  <path d="M220 440C220 462 240 470 272 482" fill="none" stroke="#2f6db5" stroke-width="2" marker-end="url(#aBlue)"/>
+  <text x="182" y="466" font-size="12.5" font-weight="700" fill="#2f6db5">② ③</text>
+
+  <!-- the point -->
+  <rect x="30" y="650" width="820" height="36" rx="10" fill="#fff6c8" stroke="#e2b93b" stroke-width="1.5"/>
+  <rect x="42" y="658" width="44" height="20" rx="5" fill="#e2a91b"/>
+  <text x="64" y="672.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">要点</text>
+  <text x="98" y="673" font-size="14" fill="#4d3b00">主站一推送，四个年代下次打开就是新的；不需要同步脚本，也不用去改 time 仓库。</text>
+</svg>

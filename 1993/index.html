@@ -1,0 +1,54 @@
+<!doctype html>
+<!-- 1993: the site as a document of the first web, read in a browser window of an X workstation
+     of 1993 (research/1993-first-web.md and research/period-chrome.md): a window titled
+     "Document View" on the grey weave of an X screen, with its menus, the wells "Document Title:"
+     and "Document URL:", the activity button at the top right, the page on the window's own grey
+     in Times, a status line, and a row of text buttons. The frame is decoration, hidden from
+     screen readers; the document inside is plain HTML of the time: headings, paragraphs, lists,
+     a rule and an address. The page holds none of the site's content: app.js reads it through
+     ../core.js at each visit. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Shiling Liang Lab</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23bfbfbf'/%3E%3Ccircle cx='8' cy='8' r='5.2' fill='none' stroke='%231d155b' stroke-width='1.3'/%3E%3Cpath d='M8 8c1.2-.2 1.6 1.4.4 1.8-1.8.6-3-1.6-2-3.1 1.6-2.3 5.2-1 5 1.8' fill='none' stroke='%231d155b' stroke-width='1.1'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script>
+  // the arrival (app.js) starts with an empty window, so set it before the first paint
+  try {
+    var q = !/(?:^|[?&])all(?:[=&]|$)/.test(location.search), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (q && !still && (sessionStorage.getItem("tm-arrival") || !sessionStorage.getItem("time-1993-seen"))) document.documentElement.className = "pre busy";
+  } catch (e) {}
+</script>
+</head>
+<body>
+<!-- inline images of the time were GIFs of at most 50 colours: pictures are shown through this filter -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="gif" color-interpolation-filters="sRGB"><feComponentTransfer>
+    <feFuncR type="discrete" tableValues="0 .2 .4 .6 .8 1"/><feFuncG type="discrete" tableValues="0 .2 .4 .6 .8 1"/><feFuncB type="discrete" tableValues="0 .25 .5 .75 1"/>
+  </feComponentTransfer></filter>
+</svg>
+<div class="xroot">
+  <div class="frame">
+    <div class="wmtitle" aria-hidden="true"><span class="wmb menu"></span><span class="wmname">Document View</span><span class="wmb min"></span><span class="wmb max"></span></div>
+    <div class="mosaic">
+      <div class="menubar" aria-hidden="true"><span><u>F</u>ile</span><span><u>O</u>ptions</span><span><u>N</u>avigate</span><span><u>A</u>nnotate</span><span class="help"><u>H</u>elp</span></div>
+      <div class="wells" aria-hidden="true">
+        <div class="row r-title"><span class="lab">Document Title:</span><span class="well" id="dtitle"></span></div>
+        <div class="row"><span class="lab">Document URL:</span><span class="well" id="durl"></span></div>
+        <div class="logo"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="25" fill="none" stroke="#1d155b" stroke-width="2.2"/><path d="M32.0 14.5L32.0 9.0M41.8 15.1L43.5 12.1M48.9 22.2L51.9 20.5M49.5 32.0L55.0 32.0M48.9 41.8L51.9 43.5M41.8 48.9L43.5 51.9M32.0 49.5L32.0 55.0M22.3 48.9L20.5 51.9M15.1 41.8L12.1 43.5M14.5 32.0L9.0 32.0M15.1 22.2L12.1 20.5M22.2 15.1L20.5 12.1" stroke="#1d155b" stroke-width="1.8"/><g class="spin"><path d="M32 33V13.5" stroke="#1d155b" stroke-width="2.4" stroke-linecap="round"/></g><path d="M32 32 41 37" stroke="#1d155b" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="32" r="2.6" fill="#1d155b"/></svg></div>
+      </div>
+      <main class="view" id="doc" tabindex="-1">
+        <div id="page"><div id="views"></div><div id="sign"></div></div>
+      </main>
+      <div class="status" id="status" aria-hidden="true">&nbsp;</div>
+      <div class="buttons" id="buttons" aria-hidden="true"></div>
+    </div>
+  </div>
+</div>
+<noscript><p style="position:fixed;top:140px;left:30px;background:#bfbfbf;padding:8px">This page needs JavaScript to show its contents. <a href="/">Go to the group's home page</a>.</p></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+[
+  { "file": "afternoon.mp3", "title": "午后", "en": "Afternoon", "start": 1, "length": 160 },
+  { "file": "summer.mp3", "title": "夏天", "en": "Summer", "start": 1, "length": 142.222 },
+  { "file": "classroom.mp3", "title": "空教室", "en": "Empty classroom", "start": 1, "length": 160 },
+  { "file": "lullaby.mp3", "title": "摇篮曲", "en": "Lullaby", "start": 1, "length": 133.333 }
+]

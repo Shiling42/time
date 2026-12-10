@@ -1,0 +1,226 @@
+/* 1997: a research group's home page as the browsers of the time showed it.
+   Values from research/1997-academic.md: the browser's own fonts (Times, Courier), its default
+   link colours written out (#0000EE, visited #551A8B, active #FF0000), a pale tiled ground of
+   the page's own (about 20 of 35 group pages of 1996-98 set one), bordered tables with the
+   default bevel, coloured balls as bullets, a small "new" mark, linked images with a border in
+   the link's colour, and no layout by style sheets: these rules only recreate what the HTML of
+   the time did by itself. Text runs as wide as an 800-pixel screen allowed. */
+
+html, body { height: 100%; margin: 0; }
+body {
+  overflow: hidden;
+  background: #c0c0c0;
+  color: #000;
+  font: 16px/1.18 "Times New Roman", Times, "Songti SC", "STSong", SimSun, serif;
+}
+/* the page's own ground: a pale paper texture, a 192px tile drawn by a noise filter that repeats
+   seamlessly (about 20 of 35 group pages of 1996-98 set a ground colour or a tile) */
+.doc { background: #e8e6df url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='192'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.022 .035' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .58  0 0 0 0 .56  0 0 0 0 .52  0 0 0 -.9 .56'/%3E%3C/filter%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='1' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4  0 0 0 0 .38  0 0 0 0 .35  0 0 0 -1.4 .8'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' fill='%23f2f0ea'/%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='.55'/%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.22'/%3E%3C/svg%3E"); }
+#page { max-width: 760px; padding: 8px 10px 24px; }
+a:link { color: #0000ee; }
+a:visited { color: #551a8b; }
+a:active { color: #ff0000; }
+a img, a svg.pic { border: 2px solid #0000ee; }
+a:visited img { border-color: #551a8b; }
+img { vertical-align: bottom; }
+:focus-visible { outline: 1px dotted #000; outline-offset: 1px; }
+h1 { font-size: 2em; margin: 0.5em 0 0.4em; }
+h2 { font-size: 1.5em; margin: 0.9em 0 0.45em; }
+h3 { font-size: 1.17em; margin: 1em 0 0.4em; }
+h4 { font-size: 1em; margin: 1em 0 0.3em; }
+p { margin: 0.8em 0; }
+ul, ol, dl { margin: 0.8em 0; }
+dd { margin-left: 40px; }
+address { font-style: italic; }
+pre, tt, kbd, code { font-family: "Courier New", Courier, monospace; font-size: 13px; }
+pre { white-space: pre-wrap; }
+/* the browser's rule: a groove two pixels high */
+hr { border: 0; border-top: 1px solid #8a8a8a; border-bottom: 1px solid #fff; height: 0; margin: 9px 0; }
+hr.half { width: 50%; margin-left: 0; border-top-width: 2px; border-bottom-width: 2px; }
+.c { text-align: center; }
+.zh { font-family: "Songti SC", "STSong", SimSun, "宋体", serif; }
+small { font-size: 13px; }
+
+/* the identity block: crest, institution, group */
+.ident td { vertical-align: middle; padding: 0; }
+.ident .crest { width: 72px; height: 84px; display: block; margin-right: 14px; }
+.ident h1 { margin: 0; }
+.ident h3 { margin: 0 0 2px; font-weight: bold; }
+.ident .zh { font-size: 18px; margin: 2px 0 0; }
+.addr { margin: 10px 0 4px; }
+
+/* the "new" mark and coloured balls */
+.new { display: inline-block; vertical-align: 2px; margin-left: 4px; padding: 0 2px; font: italic bold 10px/12px Arial, Helvetica, sans-serif; color: #f00; background: #ff0; border: 1px solid #c00; letter-spacing: 0; }
+.ball { display: inline-block; width: 13px; height: 13px; border-radius: 50%; vertical-align: -1px; margin-right: 6px; flex: none; }
+.ball.red { background: radial-gradient(circle at 34% 30%, #fff 0 9%, #ff7070 20%, #d00000 58%, #600 100%); }
+.ball.blue { background: radial-gradient(circle at 34% 30%, #fff 0 9%, #7a8cff 20%, #0020d0 58%, #001060 100%); }
+.ball.green { background: radial-gradient(circle at 34% 30%, #fff 0 9%, #70e070 20%, #009000 58%, #004000 100%); }
+.ball.yellow { background: radial-gradient(circle at 34% 30%, #fff 0 9%, #ffff80 20%, #e0b000 58%, #705000 100%); }
+ul.balls { list-style: none; padding-left: 6px; }
+ul.balls > li { margin: 0.45em 0; padding-left: 21px; position: relative; }
+ul.balls > li > .ball { position: absolute; left: 0; top: 0.2em; }
+table.rt td { vertical-align: top; }
+table.rt td.pic { padding-left: 14px; width: 170px; }
+table.rt td.portrait { padding-right: 14px; }
+
+/* the menu of the front page, a <DL> with a bold link and one line under each */
+dl.menu dt { margin-top: 0.55em; font-weight: bold; }
+dl.menu dd { margin-left: 21px; }
+.next-sem { color: #ff0000; font-style: italic; }
+.notice { font-weight: bold; }
+
+/* the "Java" box of the live figure: an inset rectangle that shows grey until the drawing runs */
+.applet { display: inline-block; border: 2px solid; border-color: #808080 #fff #fff #808080; background: #fff; margin: 6px 0 2px; }
+.applet .stage { position: relative; width: 420px; max-width: calc(100vw - 30px); aspect-ratio: 1.55; background: #fff; }
+.applet .grey { position: absolute; inset: 0; background: #c0c0c0; color: #000; font: 12px Arial, Helvetica, sans-serif; display: flex; align-items: flex-end; padding: 4px 6px; transition: opacity 0.2s; }
+.applet.on .grey { opacity: 0; pointer-events: none; }
+
+/* bordered tables with the default bevel: the table raised, each cell sunk */
+table.bev { border: 1px solid; border-color: #fff #6a6a6a #6a6a6a #fff; border-spacing: 2px; }
+table.bev td, table.bev th { border: 1px solid; border-color: #6a6a6a #fff #fff #6a6a6a; padding: 4px 6px; vertical-align: top; text-align: left; }
+table.sched { border-collapse: separate; border-spacing: 2px; width: 100%; }
+table.sched td, table.sched th { padding: 2px 4px; vertical-align: top; text-align: left; }
+table.sched th.yr { text-align: center; padding-top: 14px; font-size: 1.17em; }
+table.sched .d { white-space: nowrap; }
+.rec { color: #ff0000; }
+
+/* the button bar of the sub-pages: grey buttons, the page you are on pressed and not a link */
+.bar { margin: 6px 0 2px; display: flex; flex-wrap: wrap; gap: 3px; }
+.bar a, .bar span { display: inline-block; min-width: 78px; padding: 3px 7px 3px; text-align: center; font: bold 12px/16px Arial, Helvetica, sans-serif; color: #000; text-decoration: none; background: #c0c0c0; border: 2px solid; border-color: #fff #404040 #404040 #fff; box-shadow: inset -1px -1px #808080, inset 1px 1px #dfdfdf; }
+.bar a:visited { color: #000; }
+.bar span.on { border-color: #404040 #fff #fff #404040; box-shadow: inset 1px 1px #808080; background: #b5b5b5; padding: 4px 6px 2px 8px; }
+.sub { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+.sub .crest { width: 40px; height: 47px; flex: none; }
+.sub h1 { margin: 0; font-size: 1.9em; }
+.sub .grp { margin: 0; font-weight: bold; font-size: 1.05em; }
+
+/* the navigation panel of a converted document: Next, Up, Previous as raised buttons */
+.l2h { margin: 6px 0; }
+.l2h .ib { display: inline-block; height: 24px; box-sizing: border-box; padding: 0 6px; border: 2px solid; border-color: #e7e7e7 #6f6f6f #6f6f6f #e7e7e7; font: 14px/20px Helvetica, Arial, sans-serif; color: #5b0000; text-decoration: none; vertical-align: bottom; margin-right: 1px; }
+.l2h a.ib:visited { color: #5b0000; }
+.l2h span.ib { color: #9c9c9c; border-color: #ededed #b0b0b0 #b0b0b0 #ededed; }
+.l2h p { margin: 4px 0 0; }
+
+/* papers and talks on their own page */
+.paper h1, .talk h1 { font-size: 1.75em; }
+.figure img { max-width: 100%; height: auto; }
+.thumb { width: 160px; height: auto; }
+.poster { width: 220px; height: auto; }
+.kv dt { font-weight: bold; float: left; clear: left; width: 6.5em; }
+.kv dd { margin: 0 0 0.25em 7em; }
+.kv::after { content: ""; display: block; clear: both; }
+ol.refs { padding-left: 2em; }
+ol.positions { padding-left: 2em; }
+ol.positions i { font-style: normal; }
+ol.positions i::before { content: ", "; }
+.zhbox { margin-top: 1em; }
+
+/* the gallery: a bordered table of thumbnails */
+table.gal { width: 100%; }
+table.gal td { width: 33%; }
+table.gal img { width: 120px; height: 120px; object-fit: cover; }
+
+/* the signature */
+.menuline { text-align: center; }
+.odo { display: inline-flex; gap: 1px; padding: 2px; background: #3a3a3a; border: 1px solid #000; vertical-align: -5px; }
+.odo i { display: inline-block; width: 13px; height: 18px; background: linear-gradient(#000, #222 50%, #000); color: #e8e8e8; font: bold 14px/18px "Courier New", Courier, monospace; font-style: normal; text-align: center; }
+.badge { display: inline-block; vertical-align: middle; }
+.tm svg { width: 16px; height: 16px; vertical-align: middle; border: 2px solid #0000ee; }
+.tm:visited svg { border-color: #551a8b; }
+
+/* ?all: every page one after the other */
+.all .view + .view { margin-top: 28px; border-top: 3px double #8a8a8a; padding-top: 6px; }
+.view[hidden] { display: none; }
+
+@media (max-width: 560px) {
+  #page { padding: 6px 8px 20px; }
+  .ident .crest { width: 52px; height: 61px; margin-right: 10px; }
+  .ident h1 { font-size: 1.6em; }
+  .bar a, .bar span { min-width: 0; flex: 1 1 28%; }
+  table.rt td { display: block; padding: 0 0 8px; }
+  table.gal tr { display: flex; flex-wrap: wrap; }
+  table.gal td { width: auto; flex: 1 1 40%; }
+  dd { margin-left: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .applet .grey { transition: none; }
+}
+
+/* ------------------------------------------------------------------ the browser window of 1997
+   A window maximised to the visitor's screen, in the bevels of the desktop of 1995 (face #c0c0c0, light #fff and
+   #dfdfdf, shadow #808080 and #0a0a0a; title bar solid #000080): title bar, menus, nine labelled
+   buttons, "Location:", the activity square at the right, the page, and the status bar with its
+   message and progress bar. The page scrolls inside the window, as it did. */
+.win { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+.chrome, .statusbar { flex: none; font: 11px/13px Tahoma, "MS Sans Serif", Arial, Helvetica, sans-serif; color: #000; background: #c0c0c0; user-select: none; -webkit-user-select: none; cursor: default; }
+.titlebar { height: 18px; margin: 2px 2px 0; padding: 0 2px; background: #000080; color: #fff; font-weight: bold; display: flex; align-items: center; gap: 4px; white-space: nowrap; overflow: hidden; }
+.titlebar .appicon { width: 14px; height: 14px; flex: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h12v8l-6 6-6-6z' fill='%23c8a000'/%3E%3Cpath d='M2 1h10v6.6L7 12.6 2 7.6z' fill='%23000080'/%3E%3Cpath d='M6 3h2v6H6zM4 5h6v2H4z' fill='%23fff'/%3E%3C/svg%3E") center / 14px 14px no-repeat; }
+.titlebar .wintitle { flex: 1; overflow: hidden; text-overflow: ellipsis; }
+.caps { display: flex; gap: 0; flex: none; }
+.caps i { width: 16px; height: 14px; box-sizing: border-box; background: #c0c0c0 center no-repeat; box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf; }
+.caps i.min { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='2'%3E%3Crect width='6' height='2'/%3E%3C/svg%3E"); background-position: 4px 8px; }
+.caps i.max { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h9v9H0zM1 2v6h7V2z' fill-rule='evenodd'/%3E%3C/svg%3E"); }
+.caps i.x { margin-left: 2px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='7' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v1h1v1h2V1h1V0h2v1H7v1H6v1H5v1h1v1h1v1h1v1H6V6H5V5H3v1H2v1H0V6h1V5h1V4h1V3H2V2H1V1H0z'/%3E%3C/svg%3E"); }
+.menubar { height: 18px; display: flex; gap: 0; padding: 1px 2px 0; }
+.menubar span { padding: 2px 6px; }
+.menubar .help { margin-left: auto; }
+.menubar u { text-decoration: underline; }
+.tools { position: relative; margin-top: 1px; border-top: 1px solid #808080; box-shadow: inset 0 1px #fff; padding: 3px 56px 3px 4px; }
+.toolbar { display: flex; gap: 1px; height: 40px; }
+.toolbar button { width: 46px; height: 40px; padding: 2px 0 1px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: space-between; font: 11px/12px Tahoma, "MS Sans Serif", Arial, sans-serif; color: #000; background: #c0c0c0; border: 0; box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf; cursor: default; }
+.toolbar button svg { width: 22px; height: 22px; display: block; }
+.toolbar button:active:not(.off) { box-shadow: inset 1px 1px #0a0a0a, inset -1px -1px #fff, inset 2px 2px #808080, inset -2px -2px #dfdfdf; padding: 3px 0 0 1px; }
+.toolbar button.off { color: #808080; text-shadow: 1px 1px #fff; }
+.toolbar button.off svg { filter: grayscale(1) contrast(0.45) brightness(1.25); }
+.locrow { display: flex; align-items: center; gap: 4px; height: 24px; margin-top: 3px; }
+.locrow .lab { flex: none; padding-left: 2px; }
+.loc { flex: 1; min-width: 0; height: 20px; box-sizing: border-box; padding: 3px 4px; background: #fff; white-space: nowrap; overflow: hidden; text-overflow: clip; box-shadow: inset 1px 1px #808080, inset -1px -1px #fff, inset 2px 2px #0a0a0a, inset -2px -2px #dfdfdf; }
+.throb { position: absolute; right: 6px; top: 4px; width: 44px; height: 44px; box-sizing: border-box; padding: 2px; background: #000080; box-shadow: inset 1px 1px #808080, inset -1px -1px #fff, inset 2px 2px #0a0a0a, inset -2px -2px #dfdfdf; }
+.throb svg { width: 40px; height: 40px; display: block; }
+.throb .orbit { transform-origin: 20px 20px; }
+.busy .throb .orbit { animation: orbit 0.9s linear infinite; }
+.busy .throb .o2 { animation-duration: 1.3s; }
+.busy .throb .o3 { animation-duration: 1.7s; animation-direction: reverse; }
+@keyframes orbit { to { transform: rotate(360deg); } }
+.doc { flex: 1; min-height: 0; overflow: auto; margin: 0 2px; border: 2px solid; border-color: #808080 #fff #fff #808080; background-attachment: local; outline: none; }
+.statusbar { height: 22px; display: flex; gap: 2px; padding: 2px; box-sizing: border-box; align-items: stretch; }
+.statusbar > span { box-shadow: inset 1px 1px #808080, inset -1px -1px #fff; padding: 2px 4px; white-space: nowrap; overflow: hidden; }
+.statusbar .key { width: 18px; padding: 0; flex: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10' shape-rendering='crispEdges'%3E%3Cpath d='M1 2h4v1h1v1h7v2h-1v1h-1V6H9v1H8V6H6v1H5v1H1V7H0V3h1z' fill='%23808080'/%3E%3Cpath d='M2 4h2v2H2z' fill='%23c0c0c0'/%3E%3C/svg%3E") center no-repeat; }
+.statusbar .msg { flex: 1; min-width: 0; text-overflow: ellipsis; }
+.statusbar .prog { width: 120px; flex: none; padding: 3px; display: none; }
+.statusbar .prog i { display: block; height: 100%; width: 0; background: #000080; }
+.loading .statusbar .prog { display: block; }
+.loading .statusbar .prog i { animation: fill 1.3s 0.35s steps(14) forwards; }
+@keyframes fill { to { width: 100%; } }
+.statusbar .mail { width: 22px; padding: 0; flex: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h14v10H0z' fill='%23fff'/%3E%3Cpath d='M0 0h14v1H0zM0 9h14v1H0zM0 0h1v10H0zM13 0h1v10h-1zM1 1h1v1h1v1h1v1h1v1h4V4h1V3h1V2h1V1h1v1h-1v1h-1v1h-1v1H9v1H5V5H4V4H3V3H2V2H1z' fill='%23404040'/%3E%3C/svg%3E") center no-repeat; }
+
+/* the page arriving: first the browser's own grey and nothing in it, then the text and the
+   layout with empty boxes where the pictures go, then the pictures */
+.pre .doc { background: #c0c0c0; }
+.pre #page { visibility: hidden; }
+.noimg #page img, .noimg #page svg.crest { visibility: hidden; }
+.noimg #page a img, .noimg #page .applet { outline: 1px solid #808080; outline-offset: -1px; }
+.noimg #page .applet .stage > :not(.grey) { visibility: hidden; }
+
+/* the window's own scrollbar, in the desktop's manner of 1995 (where the browser lets a page style it) */
+.doc::-webkit-scrollbar { width: 16px; height: 16px; }
+.doc::-webkit-scrollbar-track { background: #c0c0c0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='2' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h1v1H0zM1 1h1v1H1z' fill='%23fff'/%3E%3C/svg%3E"); }
+.doc::-webkit-scrollbar-thumb { background: #c0c0c0; box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #dfdfdf, inset -2px -2px #808080, inset 2px 2px #fff; }
+.doc::-webkit-scrollbar-button:single-button { display: block; width: 16px; height: 16px; background: #c0c0c0 center no-repeat; box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #dfdfdf, inset -2px -2px #808080, inset 2px 2px #fff; }
+.doc::-webkit-scrollbar-button:single-button:vertical:decrement { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='4' shape-rendering='crispEdges'%3E%3Cpath d='M3 0h1v1h1v1h1v1h1v1H0V3h1V2h1V1h1z'/%3E%3C/svg%3E"); }
+.doc::-webkit-scrollbar-button:single-button:vertical:increment { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='4' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h7v1H6v1H5v1H4v1H3V3H2V2H1V1H0z'/%3E%3C/svg%3E"); }
+.doc::-webkit-scrollbar-corner { background: #c0c0c0; }
+
+@media (max-width: 600px) {
+  .menubar, .toolbar { display: none; }
+  .tools { padding: 3px 4px; }
+  .throb { display: none; }
+  .locrow { margin-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .busy .throb .orbit, .loading .statusbar .prog i { animation: none; }
+}
+@media print {
+  html, body, .win, .doc { height: auto; overflow: visible; display: block; box-shadow: none; }
+  .chrome, .statusbar { display: none; }
+}

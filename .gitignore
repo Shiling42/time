@@ -1,0 +1,5 @@
+.DS_Store
+node_modules/
+*.log
+# the research notes stay on this computer: they hold local paths and working notes
+research/

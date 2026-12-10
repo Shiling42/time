@@ -1,0 +1,89 @@
+<!doctype html>
+<!-- 2012: the site as a Chinese web forum of 2012 (research/2012-forum.md): the default blue-grey
+     style of the most common forum software of that year, a fixed 960-pixel column, 12-pixel type.
+     This file is the frame every page of such a forum had: the grey strip at the top, the header
+     with the login box, the blue navigation bar, the search bar, the breadcrumb and the footer.
+     It holds only the software's own words; app.js reads the site's content through ../core.js
+     at each visit and lays it out as boards, threads and posts. -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>论坛 - Powered by content.json</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='3' fill='%232b7acd'/%3E%3Cpath d='M12 5.2 18.9 17.6H5.1Z' fill='none' stroke='%23fff' stroke-width='1.7' stroke-linejoin='round'/%3E%3Cg fill='%232b7acd' stroke='%23fff' stroke-width='1.6'%3E%3Crect x='9.9' y='3.1' width='4.2' height='4.2'/%3E%3Crect x='16.8' y='15.5' width='4.2' height='4.2'/%3E%3Crect x='3' y='15.5' width='4.2' height='4.2'/%3E%3C/g%3E%3Crect x='14.2' y='9.9' width='3.4' height='3.4' fill='%23ff5a2a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="toptb" class="cl">
+  <div class="wp">
+    <div class="z"><a href="#" data-do="sethome">设为首页</a><a href="#" data-do="favorite">收藏本站</a></div>
+    <div class="y"><a href="#" id="switchwidth" data-do="wide" title="切换到宽版">切换到宽版</a></div>
+  </div>
+</div>
+
+<div id="hd">
+  <div class="wp">
+    <div class="hdc cl">
+      <h2><a href="#home" id="logolink"></a></h2>
+      <form id="lsform" class="fastlg cl" autocomplete="off">
+        <table>
+          <tr>
+            <td><label for="ls_username">帐号</label></td>
+            <td><input type="text" id="ls_username" class="px vm" placeholder="用户名/Email" readonly></td>
+            <td class="fastlg_l"><label><input type="checkbox" class="pc" tabindex="-1">自动登录</label></td>
+            <td class="fastlg_r"><a href="#" data-do="login">找回密码</a></td>
+          </tr>
+          <tr>
+            <td><label for="ls_password">密码</label></td>
+            <td><input type="password" id="ls_password" class="px vm" readonly autocomplete="off"></td>
+            <td class="fastlg_l"><button type="submit" class="pn vm"><em>登录</em></button></td>
+            <td class="fastlg_r"><a href="#" class="xi2 xw1" data-do="login">立即注册</a></td>
+          </tr>
+        </table>
+      </form>
+    </div>
+    <div id="nv">
+      <a href="#" id="qmenu" data-menu="boards" aria-haspopup="true" aria-expanded="false">快捷导航</a>
+      <ul>
+        <li id="mn_home"><a href="/" title="主页">首页</a></li>
+        <li id="mn_forum" class="a"><a href="#home">论坛</a></li>
+        <li id="mn_guide"><a href="#guide">导读</a></li>
+        <li id="mn_album"><a href="#home" id="album">相册</a></li>
+      </ul>
+    </div>
+    <div id="scbar" class="cl">
+      <form id="scbar_form" role="search">
+        <div class="scbar_box">
+          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><circle cx="5.8" cy="5.8" r="4.3" fill="#fff" stroke="#6d93ba" stroke-width="1.6"/><path d="M9 9l3.8 3.8" stroke="#6d93ba" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <label for="scbar_txt" class="sr">搜索</label>
+          <input type="text" id="scbar_txt" placeholder="请输入搜索内容" autocomplete="off">
+          <span id="scbar_type">帖子</span>
+        </div>
+        <button type="submit" id="scbar_btn">搜索</button>
+        <div id="scbar_hot"><strong>推荐:</strong><span id="hotwords"></span></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div id="wp" class="wp">
+  <div id="pt" class="cl"><div class="z" id="crumbs"></div></div>
+  <div id="views"></div>
+</div>
+
+<div id="ft" class="wp cl">
+  <div id="flk" class="y">
+    <p id="flinks"><a href="?all">Archiver</a></p>
+    <p class="xs0" id="clock">&nbsp;</p>
+  </div>
+  <div id="frt" class="z">
+    <p>Powered by <strong><a href="/content.json">content.json</a></strong> <em id="built"></em></p>
+    <p class="xs0" id="addr">&nbsp;</p>
+  </div>
+</div>
+<div id="scrolltop"><a href="#" data-do="top" title="回顶部">回顶部</a></div>
+<noscript><p style="width:600px;max-width:96%;margin:20px auto;padding:12px;border:1px solid #cdcdcd;font:14px/1.6 Tahoma,sans-serif">本论坛要打开浏览器的 JavaScript 才能显示。<a href="/" style="color:#369">回到主页</a></p></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

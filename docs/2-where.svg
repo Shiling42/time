@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 720" width="880" height="720" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei',sans-serif">
+  <title>想改什么，改哪里：大多数修改只在一个仓库，只有加减年份和改 content.json 的字段名要两边一起改</title>
+  <defs>
+    <symbol id="ok" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#3c8d5a"/><path d="M5.6 10.2 8.6 13.1 14.4 7.2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="warn" viewBox="0 0 20 20"><path d="M10 1.8 19 17.6H1z" fill="#c43c2f" stroke="#c43c2f" stroke-width="1.2" stroke-linejoin="round"/><path d="M10 7v5.2" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="10" cy="15" r="1.25" fill="#fff"/></symbol>
+    <!-- pictograms, white, drawn in a 24 box -->
+    <symbol id="p-doc" viewBox="0 0 24 24"><path d="M7 3.5h7.5l3.5 3.5v13.5H7z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 10.5h6M9.5 13.5h6M9.5 16.5h4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="p-title" viewBox="0 0 24 24"><path d="M5.5 6h13M12 6v13" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="p-fig" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="1.4 2.2"/><circle cx="12" cy="12" r="2.6" fill="#fff"/><circle cx="7.5" cy="6.5" r="1.1" fill="#fff"/><circle cx="17.5" cy="16.8" r="1.1" fill="#fff"/></symbol>
+    <symbol id="p-booth" viewBox="0 0 24 24"><path d="M6.3 5.4A7.4 7.4 0 0 1 17.7 5.4M5.4 5.4H18.6M6.7 5.4V21.3M17.3 5.4V21.3M5.4 21.3H18.6M6.7 8.1H17.3M9 10H15V18.6H9ZM12 10V18.6M9 14.3H15" fill="none" stroke="#fff" stroke-width="1.6"/></symbol>
+    <symbol id="p-paint" viewBox="0 0 24 24"><path d="M12 4C7 4 3.8 7.6 3.8 11.6c0 4 3 6.6 6.3 6.6 1.6 0 1.8-1.2 1.4-2.2-.5-1.2.2-2.4 1.6-2.4h2.6c2.8 0 4.5-1.6 4.5-4C20.2 6.6 16.8 4 12 4z" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><circle cx="8.3" cy="10.6" r="1.4" fill="#fff"/><circle cx="11.6" cy="7.8" r="1.4" fill="#fff"/><circle cx="15.6" cy="8.9" r="1.4" fill="#fff"/></symbol>
+    <symbol id="p-link" viewBox="0 0 24 24"><path d="M10.2 13.8l3.6-3.6" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/><path d="M11 6.9l1.6-1.6a3.4 3.4 0 0 1 4.8 4.8L15.8 11.7M13 17.1l-1.6 1.6a3.4 3.4 0 0 1-4.8-4.8l1.6-1.6" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="p-note" viewBox="0 0 24 24"><path d="M9.5 17V6.2l9-2v10.6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><ellipse cx="7.3" cy="17.2" rx="2.6" ry="2" fill="#fff"/><ellipse cx="16.3" cy="15" rx="2.6" ry="2" fill="#fff"/></symbol>
+    <symbol id="p-plus" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="p-year" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="2" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M4 9.8h16M8.5 3.5v4M15.5 3.5v4" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/><path d="M12 12.4v5M9.5 14.9h5" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="p-swap" viewBox="0 0 24 24"><path d="M5 9h12.5l-3-3M19 15H6.5l3 3" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+
+  <rect x=".75" y=".75" width="878.5" height="718.5" rx="18" fill="#fbfaf7" stroke="#e2ded3" stroke-width="1.5"/>
+
+  <rect x="30" y="26" width="52" height="28" rx="6" fill="#33404d"/>
+  <text x="56" y="45.5" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">图 2</text>
+  <text x="96" y="47" font-size="23" font-weight="700" fill="#26303a">想改什么？改哪里？</text>
+  <text x="30" y="82" font-size="14.5" fill="#5b6470">大多数修改只在一个仓库里做；只有最后两行要两边一起改。</text>
+
+  <!-- column heads -->
+  <rect x="30" y="100" width="820" height="30" rx="8" fill="#ece8de"/>
+  <g font-size="13.5" font-weight="700" fill="#4a5360">
+    <text x="84" y="120">想做的事</text>
+    <text x="404" y="120">改哪里</text>
+    <text x="696" y="120">另一个仓库</text>
+  </g>
+
+  <g font-size="14.5" fill="#26303a">
+    <!-- 1 -->
+    <rect x="30" y="140" width="820" height="46" rx="10" fill="#fff" stroke="#e4e0d6"/>
+    <circle cx="58" cy="163" r="15" fill="#2f6db5"/><use href="#p-doc" x="46" y="151" width="24" height="24"/>
+    <text x="84" y="168">加论文、新闻、讲座、招生、成员</text>
+    <rect x="404" y="152" width="44" height="22" rx="11" fill="#2f6db5"/><text x="426" y="167.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">主站</text>
+    <text x="456" y="168" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="13" fill="#1d4f8f">_data/*.yml</text>
+    <use href="#ok" x="696" y="153" width="20" height="20"/><text x="724" y="168" font-size="13.5" fill="#2f6b45">四个年代自动跟上</text>
+
+    <!-- 2 -->
+    <rect x="30" y="192" width="820" height="46" rx="10" fill="#fdfcf9" stroke="#e4e0d6"/>
+    <circle cx="58" cy="215" r="15" fill="#2f6db5"/><use href="#p-title" x="46" y="203" width="24" height="24"/>
+    <text x="84" y="220">改实验室名字、标题、简介</text>
+    <rect x="404" y="204" width="44" height="22" rx="11" fill="#2f6db5"/><text x="426" y="219.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">主站</text>
+    <text x="456" y="220" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="13" fill="#1d4f8f">_config.yml</text>
+    <use href="#ok" x="696" y="205" width="20" height="20"/><text x="724" y="220" font-size="13.5" fill="#2f6b45">四个年代自动跟上</text>
+
+    <!-- 3 -->
+    <rect x="30" y="244" width="820" height="46" rx="10" fill="#fff" stroke="#e4e0d6"/>
+    <circle cx="58" cy="267" r="15" fill="#2f6db5"/><use href="#p-fig" x="46" y="255" width="24" height="24"/>
+    <text x="84" y="272">改主页的动图</text>
+    <rect x="404" y="256" width="44" height="22" rx="11" fill="#2f6db5"/><text x="426" y="271.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">主站</text>
+    <text x="456" y="272" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="13" fill="#1d4f8f">figures/machines.js</text>
+    <use href="#ok" x="696" y="257" width="20" height="20"/><text x="724" y="272" font-size="13.5" fill="#2f6b45">自动跟上</text>
+
+    <!-- 4 -->
+    <rect x="30" y="296" width="820" height="46" rx="10" fill="#fdfcf9" stroke="#e4e0d6"/>
+    <circle cx="58" cy="319" r="15" fill="#2f6db5"/><use href="#p-booth" x="46" y="307" width="24" height="24"/>
+    <text x="84" y="324">改电话亭或飞行动画</text>
+    <rect x="404" y="308" width="44" height="22" rx="11" fill="#2f6db5"/><text x="426" y="323.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">主站</text>
+    <text x="456" y="324" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="13" fill="#1d4f8f">assets/js/lib/timeflight.js</text>
+    <use href="#ok" x="696" y="309" width="20" height="20"/><text x="724" y="324" font-size="13.5" fill="#2f6b45">各年用的是同一份</text>
+
+    <!-- 5 -->
+    <rect x="30" y="348" width="820" height="46" rx="10" fill="#fff" stroke="#e4e0d6"/>
+    <circle cx="58" cy="371" r="15" fill="#d4782a"/><use href="#p-paint" x="46" y="359" width="24" height="24"/>
+    <text x="84" y="376">改某一年的外观、栏目、小部件</text>
+    <rect x="404" y="360" width="44" height="22" rx="11" fill="#d4782a"/><text x="426" y="375.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">time</text>
+    <text x="456" y="376" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="13" fill="#9a4d0c">&lt;年份&gt;/</text>
+    <text x="520" y="376" font-size="13.5" fill="#4a5360">文件夹里</text>
+    <use href="#ok" x="696" y="361" width="20" height="20"/><text x="724" y="376" font-size="13.5" fill="#2f6b45">主站不用动</text>
+
+    <!-- 6 -->
+    <rect x="30" y="400" width="820" height="46" rx="10" fill="#fdfcf9" stroke="#e4e0d6"/>
+    <circle cx="58" cy="423" r="15" fill="#d4782a"/><use href="#p-link" x="46" y="411" width="24" height="24"/>
+    <text x="84" y="428">加或删友情链接</text>
+    <rect x="404" y="412" width="44" height="22" rx="11" fill="#d4782a"/><text x="426" y="427.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">time</text>
+    <text x="456" y="428" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="13" fill="#9a4d0c">links.json</text>
+    <use href="#ok" x="696" y="413" width="20" height="20"/><text x="724" y="428" font-size="13.5" fill="#2f6b45">主站不用动</text>
+
+    <!-- 7 -->
+    <rect x="30" y="452" width="820" height="46" rx="10" fill="#fff" stroke="#e4e0d6"/>
+    <circle cx="58" cy="475" r="15" fill="#d4782a"/><use href="#p-note" x="46" y="463" width="24" height="24"/>
+    <text x="84" y="480">换音乐盒的曲子</text>
+    <rect x="404" y="464" width="44" height="22" rx="11" fill="#d4782a"/><text x="426" y="479.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">time</text>
+    <text x="456" y="480" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="13" fill="#9a4d0c">2007/music/</text>
+    <text x="550" y="480" font-size="13.5" fill="#4a5360">和</text>
+    <text x="568" y="480" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="13" fill="#9a4d0c">list.json</text>
+    <use href="#ok" x="696" y="465" width="20" height="20"/><text x="724" y="480" font-size="13.5" fill="#2f6b45">主站不用动</text>
+
+    <!-- 8 -->
+    <rect x="30" y="504" width="820" height="46" rx="10" fill="#fdfcf9" stroke="#e4e0d6"/>
+    <circle cx="58" cy="527" r="15" fill="#2f6db5"/><use href="#p-plus" x="46" y="515" width="24" height="24"/>
+    <text x="84" y="532">给 content.json 加字段</text>
+    <rect x="404" y="516" width="44" height="22" rx="11" fill="#2f6db5"/><text x="426" y="531.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">主站</text>
+    <text x="456" y="532" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="13" fill="#1d4f8f">content.json</text>
+    <use href="#ok" x="696" y="517" width="20" height="20"/><text x="724" y="532" font-size="13.5" fill="#2f6b45">time 可以不动</text>
+
+    <!-- 9 -->
+    <rect x="30" y="556" width="820" height="54" rx="10" fill="#fdf0ee" stroke="#e7b3ab" stroke-width="1.5"/>
+    <circle cx="58" cy="583" r="15" fill="#c43c2f"/><use href="#p-year" x="46" y="571" width="24" height="24"/>
+    <text x="84" y="588">加一年或去掉一年</text>
+    <rect x="404" y="572" width="44" height="22" rx="11" fill="#d4782a"/><text x="426" y="587.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">time</text>
+    <text x="456" y="588" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="13" fill="#9a4d0c">&lt;年份&gt;/</text>
+    <text x="520" y="588" font-size="14" fill="#4a5360">＋</text>
+    <rect x="540" y="572" width="44" height="22" rx="11" fill="#2f6db5"/><text x="562" y="587.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">主站</text>
+    <text x="590" y="588" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="13" fill="#1d4f8f">eras.yml</text>
+    <use href="#warn" x="696" y="567" width="20" height="20"/><text x="724" y="582" font-size="14" font-weight="700" fill="#b3352a">两边都改</text>
+    <text x="724" y="600" font-size="12" fill="#8a4a43">先后顺序见下文</text>
+
+    <!-- 10 -->
+    <rect x="30" y="616" width="820" height="60" rx="10" fill="#fdf0ee" stroke="#e7b3ab" stroke-width="1.5"/>
+    <circle cx="58" cy="646" r="15" fill="#c43c2f"/><use href="#p-swap" x="46" y="634" width="24" height="24"/>
+    <text x="84" y="651">改名或删掉 content.json 的字段</text>
+    <rect x="404" y="628" width="44" height="22" rx="11" fill="#2f6db5"/><text x="426" y="643.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">主站</text>
+    <text x="454" y="644" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="13" fill="#1d4f8f">content.json</text>
+    <text x="556" y="644" font-size="14" fill="#4a5360">＋</text>
+    <rect x="574" y="628" width="44" height="22" rx="11" fill="#d4782a"/><text x="596" y="643.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">time</text>
+    <text x="404" y="666" font-size="12" fill="#9a4d0c">里用到它的每一处（用 grep 找，见 README）</text>
+    <use href="#warn" x="696" y="630" width="20" height="20"/><text x="724" y="645" font-size="14" font-weight="700" fill="#b3352a">两边一起改</text>
+    <text x="724" y="663" font-size="12" fill="#8a4a43">先推主站，再推 time</text>
+  </g>
+
+  <text x="30" y="702" font-size="12.5" fill="#7a828d">主站 = shiling42.github.io（内容）　　time = Shiling42/time（四个年代的外观）　　两个仓库之间只靠 content.json 的字段名相连</text>
+</svg>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1024">
+<meta name="robots" content="noindex">
+<title>Shiling Liang Lab · 梁师翎课题组 — 博客</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.4' cy='.35' r='.7'%3E%3Cstop offset='0' stop-color='%23e8fbff'/%3E%3Cstop offset='.6' stop-color='%2347b3f5'/%3E%3Cstop offset='1' stop-color='%23106fc4'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='15' fill='url(%23g)' stroke='%230b5aa6'/%3E%3Cellipse cx='12' cy='9' rx='8' ry='4.5' fill='%23fff' fill-opacity='.75'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="aero.css">
+<script type="module" src="aero.js"></script>
+</head>
+<body>
+
+<!-- gradients and the little icons, drawn for this page -->
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gOrange" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc46b"/><stop offset=".5" stop-color="#ff9a1f"/><stop offset=".5" stop-color="#f27c00"/><stop offset="1" stop-color="#ff9f2a"/></linearGradient>
+    <linearGradient id="gBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a6e0ff"/><stop offset=".5" stop-color="#4caff2"/><stop offset=".5" stop-color="#1d86d9"/><stop offset="1" stop-color="#46acf0"/></linearGradient>
+    <linearGradient id="gRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9b8f"/><stop offset=".5" stop-color="#f04a3a"/><stop offset=".5" stop-color="#d22a1b"/><stop offset="1" stop-color="#ef5a43"/></linearGradient>
+    <linearGradient id="gGreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7f79a"/><stop offset=".5" stop-color="#87cf3a"/><stop offset=".5" stop-color="#5bab17"/><stop offset="1" stop-color="#86cf35"/></linearGradient>
+    <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6b0"/><stop offset=".5" stop-color="#ffd23a"/><stop offset=".5" stop-color="#f2b100"/><stop offset="1" stop-color="#ffcf33"/></linearGradient>
+    <linearGradient id="gPaper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dcebf7"/></linearGradient>
+    <linearGradient id="gFolder" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0a8"/><stop offset=".5" stop-color="#ffd659"/><stop offset=".5" stop-color="#f6bd2a"/><stop offset="1" stop-color="#ffd24d"/></linearGradient>
+    <radialGradient id="gGlobe" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#d9f4ff"/><stop offset=".45" stop-color="#3aa6ee"/><stop offset="1" stop-color="#0a5aa8"/></radialGradient>
+    <radialGradient id="gBurst" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff7b0"/><stop offset=".42" stop-color="#ffd000"/><stop offset=".78" stop-color="#ff8a00"/><stop offset="1" stop-color="#ea4a00"/></radialGradient>
+
+    <symbol id="i-rss" viewBox="0 0 16 16"><rect x=".5" y=".5" width="15" height="15" rx="3" fill="url(#gOrange)" stroke="#c45f00"/><circle cx="4.6" cy="11.4" r="1.7" fill="#fff"/><path d="M3 7.1a5.9 5.9 0 0 1 5.9 5.9M3 3.7a9.3 9.3 0 0 1 9.3 9.3" fill="none" stroke="#fff" stroke-width="1.9"/></symbol>
+    <symbol id="i-home" viewBox="0 0 16 16"><path d="M8 1.6 1.2 7.9h2v6.6h3.9v-4.2h1.8v4.2h3.9V7.9h2z" fill="url(#gBlue)" stroke="#0d4f94" stroke-width=".8" stroke-linejoin="round"/><path d="M8 2.8 3 7.4h1.3L8 4.1l3.7 3.3H13z" fill="#fff" fill-opacity=".55"/></symbol>
+    <symbol id="i-booth" viewBox="0 0 16 16"><path d="M3 4.3Q8 .5 13 4.3z" fill="url(#gBlue)" stroke="#0d4f94" stroke-width=".8" stroke-linejoin="round"/><path d="M3.9 4.3h8.2v10.3H3.9z" fill="url(#gBlue)" stroke="#0d4f94" stroke-width=".8" stroke-linejoin="round"/><path d="M5.5 6.2h5v6.3h-5z" fill="#fff" fill-opacity=".9"/><path d="M8 6.2v6.3M5.5 8.3h5M5.5 10.4h5" stroke="#1c6fc0" stroke-width=".7"/><path d="M2.9 14.9h10.2" stroke="#0d4f94" stroke-width="1.1" stroke-linecap="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 16 16"><path d="M7.4 9.1 2.6 13.9" stroke="#6b7782" stroke-width="1.5" stroke-linecap="round"/><path d="M5.6 5.2 9.7 1.4l4.9 4.9-3.8 4.1.4 2.6-1.7 1.6-7.6-7.6L3.6 5.3z" fill="url(#gRed)" stroke="#8d0f0f" stroke-width=".7" stroke-linejoin="round"/><path d="M9.9 2.7l3.4 3.4" stroke="#fff" stroke-opacity=".65" stroke-width="1.1"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 16 16"><path d="M1 3.5h5l1.4 1.6H15v8.4H1z" fill="url(#gFolder)" stroke="#b07c00" stroke-width=".8" stroke-linejoin="round"/><path d="M1.6 6.4h12.8" stroke="#fff" stroke-opacity=".7"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 16 16"><path d="M1.5 2.5v5.2l7 7 6-6-7-7H2.5z" fill="url(#gGreen)" stroke="#3d7d0b" stroke-width=".8" stroke-linejoin="round"/><circle cx="5" cy="5.5" r="1.4" fill="#fff" stroke="#3d7d0b" stroke-width=".6"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 16 16"><path d="M3 .8h6.6L13 4.2v11H3z" fill="url(#gPaper)" stroke="#5f84a8" stroke-width=".8" stroke-linejoin="round"/><path d="M9.6.8v3.4H13" fill="#cfe2f3" stroke="#5f84a8" stroke-width=".8" stroke-linejoin="round"/><path d="M5 6.6h6M5 8.6h6M5 10.6h6M5 12.6h4" stroke="#3d8ad6" stroke-width=".9"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="12" rx="1.5" fill="url(#gPaper)" stroke="#5f84a8" stroke-width=".8"/><path d="M1.5 4a1.5 1.5 0 0 1 1.5-1.5h10A1.5 1.5 0 0 1 14.5 4v2h-13z" fill="url(#gRed)"/><path d="M4.5 1v3M11.5 1v3" stroke="#555" stroke-width="1.2" stroke-linecap="round"/><path d="M4 8.5h2M7 8.5h2M10 8.5h2M4 11h2M7 11h2M10 11h2" stroke="#4d7fae" stroke-width="1.1"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 16 16"><rect x="1" y="3.5" width="14" height="9.5" rx="1" fill="url(#gPaper)" stroke="#5f84a8" stroke-width=".8"/><path d="M1.5 4.2 8 9.2l6.5-5" fill="none" stroke="#3d8ad6" stroke-width="1"/></symbol>
+    <symbol id="i-img" viewBox="0 0 16 16"><rect x="1" y="2.5" width="14" height="11" rx="1" fill="#fff" stroke="#5f84a8" stroke-width=".8"/><rect x="2.3" y="3.8" width="11.4" height="8.4" fill="#8fd0f7"/><path d="M2.3 12.2 6 8.2l2.6 2.6 2-1.8 3.1 3.2z" fill="#5bb320"/><circle cx="11" cy="6" r="1.2" fill="#fff6b0"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="url(#gGlobe)" stroke="#0a4f94" stroke-width=".7"/><path d="M4.2 4.4c1.3-.4 2.2.3 2.4 1.3.2 1-.9 1.3-.6 2.4.3 1 1.6.9 1.6 2.1 0 .9-.8 1.6-1.4 2.2-1.3-.7-2.6-1.8-3-3.5-.3-1.6.1-3.3 1-4.5zM10.3 2.6c1.4.4 2.8 1.5 3.3 3-.9.3-1.8-.2-2.4.5-.5.6.1 1.6-.5 2.1-.7.6-1.6-.3-1.7-1.2-.2-1.2.7-1.9.9-2.8.1-.6-.1-1.1.4-1.6z" fill="#7fd13b" fill-opacity=".9"/><ellipse cx="6" cy="4.6" rx="3.2" ry="1.7" fill="#fff" fill-opacity=".45"/></symbol>
+    <symbol id="i-note" viewBox="0 0 16 16"><path d="M6 12.5V3.2l7.5-1.7v9.4" fill="none" stroke="#0d4f94" stroke-width="1.4"/><ellipse cx="4.2" cy="12.6" rx="2.2" ry="1.7" fill="url(#gBlue)" stroke="#0d4f94" stroke-width=".7"/><ellipse cx="11.7" cy="11" rx="2.2" ry="1.7" fill="url(#gBlue)" stroke="#0d4f94" stroke-width=".7"/></symbol>
+    <symbol id="i-star" viewBox="0 0 16 16"><path d="M8 .9l2.2 4.6 5 .6-3.7 3.4 1 5L8 12l-4.5 2.5 1-5L.8 6.1l5-.6z" fill="url(#gGold)" stroke="#b37900" stroke-width=".8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-user" viewBox="0 0 16 16"><circle cx="8" cy="5" r="3.3" fill="url(#gBlue)" stroke="#0d4f94" stroke-width=".7"/><path d="M1.8 15c.4-3.7 2.9-5.6 6.2-5.6s5.8 1.9 6.2 5.6z" fill="url(#gGreen)" stroke="#3d7d0b" stroke-width=".7"/></symbol>
+    <symbol id="i-link" viewBox="0 0 16 16"><path d="M6.6 9.4l2.8-2.8" stroke="#3d6e9e" stroke-width="1.5" stroke-linecap="round"/><path d="M7.4 4.6 9.2 2.8a2.6 2.6 0 0 1 3.7 3.7l-1.8 1.8M8.6 11.4 6.8 13.2a2.6 2.6 0 0 1-3.7-3.7l1.8-1.8" fill="none" stroke="#1d86d9" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="4.6" fill="#e9f7ff" stroke="#2a6fb0" stroke-width="1.5"/><path d="M10 10l4.4 4.4" stroke="#2a6fb0" stroke-width="2.2" stroke-linecap="round"/><path d="M4.2 5.1a2.6 2.6 0 0 1 2.2-1.6" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/></symbol>
+    <symbol id="i-talk" viewBox="0 0 16 16"><path d="M2 2.5h12a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H8l-3.6 3v-3H2a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1z" fill="url(#gBlue)" stroke="#0d4f94" stroke-width=".7" stroke-linejoin="round"/><path d="M4 6h8M4 8.5h5" stroke="#fff" stroke-width="1.1"/></symbol>
+    <symbol id="i-play" viewBox="0 0 16 16"><path d="M5 3.2v9.6L13 8z" fill="#fff"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 16 16"><path d="M4.4 3.2h2.6v9.6H4.4zM9 3.2h2.6v9.6H9z" fill="#fff"/></symbol>
+    <symbol id="i-next" viewBox="0 0 16 16"><path d="M2.6 3.6v8.8L8.4 8zM8.2 3.6v8.8L14 8z" fill="#fff"/><path d="M13.6 3.6h1.6v8.8h-1.6z" fill="#fff"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 16 16"><rect x="1" y="1.5" width="14" height="13" rx="1" fill="url(#gPaper)" stroke="#5f84a8" stroke-width=".8"/><path d="M3.5 12.5V9M6.5 12.5V6M9.5 12.5V8M12.5 12.5V4" stroke="url(#gGreen)" stroke-width="2.2"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 16 16"><path d="M8 2.2.6 5.8 8 9.4l7.4-3.6z" fill="url(#gBlue)" stroke="#0d4f94" stroke-width=".7" stroke-linejoin="round"/><path d="M3.6 7.4v3.4c1.2 1.3 2.7 1.9 4.4 1.9s3.2-.6 4.4-1.9V7.4L8 9.6z" fill="#1d6fc0"/><path d="M14 6.6v4.2" stroke="#f2b100" stroke-width="1.2"/></symbol>
+  </defs>
+</svg>
+
+<div id="sky" aria-hidden="true"></div>
+
+<div class="page" id="top">
+
+  <div class="portal">
+    <div class="portal-l">
+      <a href="/"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>回到主页</a>
+      <span class="sep">|</span><a href="#top" data-fav="home">设为首页</a>
+      <span class="sep">|</span><a href="#top" data-fav="mark">加入收藏</a>
+      <span class="sep">|</span><a href="#join">招生信息</a>
+    </div>
+    <div class="portal-r">
+      <span id="today"></span>
+      <form class="search" id="search" role="search">
+        <input type="search" id="q" placeholder="站内搜索…" aria-label="站内搜索">
+        <button class="cap" type="submit"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg>搜索</button>
+      </form>
+    </div>
+    <div class="fav-tip" id="fav-tip" hidden>请按 Ctrl+D（或 ⌘+D）收藏本页</div>
+  </div>
+
+  <header class="banner">
+    <svg class="scene" viewBox="0 0 980 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="bSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#0552b0"/><stop offset=".34" stop-color="#2a8ee0"/><stop offset=".68" stop-color="#8cd2f8"/><stop offset="1" stop-color="#e6f8ff"/>
+        </linearGradient>
+        <radialGradient id="sun" cx="868" cy="30" r="270" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#fffef4"/><stop offset=".06" stop-color="#fffbe2" stop-opacity=".98"/><stop offset=".2" stop-color="#eefaff" stop-opacity=".55"/><stop offset="1" stop-color="#c4ebff" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="hillB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdf28a"/><stop offset=".45" stop-color="#8fd146"/><stop offset="1" stop-color="#4f9e1f"/></linearGradient>
+        <linearGradient id="hillF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b4ee5e"/><stop offset=".32" stop-color="#72c52c"/><stop offset="1" stop-color="#2d7c0b"/></linearGradient>
+        <radialGradient id="sheen" cx=".52" cy=".08" r=".55">
+          <stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="bub" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="#eafaff" stop-opacity=".04"/><stop offset=".7" stop-color="#c2ecff" stop-opacity=".14"/><stop offset=".92" stop-color="#ffffff" stop-opacity=".5"/><stop offset="1" stop-color="#ffffff" stop-opacity=".9"/>
+        </radialGradient>
+        <linearGradient id="cloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".62" stop-color="#f4fbff"/><stop offset="1" stop-color="#c9e6f8"/></linearGradient>
+        <linearGradient id="swoosh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <filter id="soft" x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur stdDeviation="1.1"/></filter>
+        <filter id="haze" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+        <symbol id="cumulus" viewBox="0 0 230 100">
+          <g fill="#a9d3f0" opacity=".55" transform="translate(4 6)">
+            <circle cx="42" cy="66" r="24"/><circle cx="80" cy="48" r="32"/><circle cx="124" cy="40" r="38"/><circle cx="166" cy="54" r="28"/><circle cx="198" cy="68" r="20"/><ellipse cx="118" cy="78" rx="98" ry="14"/>
+          </g>
+          <g fill="url(#cloud)">
+            <circle cx="42" cy="66" r="24"/><circle cx="80" cy="48" r="32"/><circle cx="124" cy="40" r="38"/><circle cx="166" cy="54" r="28"/><circle cx="198" cy="68" r="20"/><circle cx="104" cy="66" r="26"/><circle cx="150" cy="70" r="22"/><ellipse cx="118" cy="78" rx="98" ry="14"/>
+          </g>
+          <ellipse cx="112" cy="26" rx="26" ry="9" fill="#fff" opacity=".9"/>
+        </symbol>
+        <symbol id="bubble" viewBox="-50 -50 100 100">
+          <circle r="48" fill="url(#bub)"/>
+          <circle r="48" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.3"/>
+          <path d="M-35-12A37 37 0 0 1-9-37a31 31 0 0 0-21 29z" fill="#fff" fill-opacity=".9"/>
+          <circle cx="23" cy="25" r="5" fill="#fff" fill-opacity=".55"/>
+          <path d="M18 38a40 40 0 0 0 22-22" fill="none" stroke="#bff6d8" stroke-opacity=".7" stroke-width="2"/>
+        </symbol>
+        <symbol id="daisy" viewBox="-10 -10 20 20">
+          <g fill="#fff" stroke="#d6e9c4" stroke-width=".4"><ellipse cy="-5" rx="2.2" ry="4"/><ellipse cy="-5" rx="2.2" ry="4" transform="rotate(72)"/><ellipse cy="-5" rx="2.2" ry="4" transform="rotate(144)"/><ellipse cy="-5" rx="2.2" ry="4" transform="rotate(216)"/><ellipse cy="-5" rx="2.2" ry="4" transform="rotate(288)"/></g>
+          <circle r="2.4" fill="#ffd21f" stroke="#e5a800" stroke-width=".5"/>
+        </symbol>
+      </defs>
+
+      <rect width="980" height="270" fill="url(#bSky)"/>
+      <!-- light from the sun at the top right -->
+      <g fill="#fff" opacity=".075">
+        <polygon points="868,30 300,270 420,270"/>
+        <polygon points="868,30 520,270 600,270"/>
+        <polygon points="868,30 690,270 740,270"/>
+        <polygon points="868,30 840,270 880,270"/>
+        <polygon points="868,30 960,270 1000,250"/>
+      </g>
+      <circle cx="868" cy="30" r="270" fill="url(#sun)"/>
+      <circle cx="868" cy="30" r="16" fill="#fff"/>
+
+      <!-- clouds -->
+      <g filter="url(#soft)">
+        <use href="#cumulus" x="560" y="56" width="230" height="100"/>
+        <use href="#cumulus" x="532" y="18" width="104" height="45" opacity=".85"/>
+        <use href="#cumulus" x="808" y="128" width="180" height="78"/>
+        <use href="#cumulus" x="312" y="150" width="150" height="65" opacity=".95"/>
+      </g>
+
+      <!-- lens flare along the sun's line -->
+      <g>
+        <circle cx="782" cy="70" r="9" fill="#fff" opacity=".28"/>
+        <circle cx="724" cy="97" r="24" fill="#9fe8ff" opacity=".16"/>
+        <polygon points="671,112 677,122 671,132 659,132 653,122 659,112" fill="#fff" opacity=".22"/>
+        <circle cx="600" cy="150" r="34" fill="#b9ffcf" opacity=".09"/>
+        <circle cx="530" cy="182" r="11" fill="#ffc8f2" opacity=".16"/>
+      </g>
+
+      <!-- hills: back, front, and the sheen along the front crest -->
+      <path d="M0 192C110 158 236 160 336 178 428 194 528 186 618 168 728 146 860 146 980 176V270H0z" fill="url(#hillB)"/>
+      <path d="M0 192C110 158 236 160 336 178 428 194 528 186 618 168 728 146 860 146 980 176" fill="none" stroke="#efffd2" stroke-opacity=".55" stroke-width="1.3"/>
+      <path d="M0 230C96 204 206 198 306 212 424 230 520 238 640 218 742 200 862 192 980 214V270H0z" fill="url(#hillF)"/>
+      <path d="M0 230C96 204 206 198 306 212 424 230 520 238 640 218 742 200 862 192 980 214V270H0z" fill="url(#sheen)"/>
+      <path d="M0 230C96 204 206 198 306 212 424 230 520 238 640 218 742 200 862 192 980 214" fill="none" stroke="#f3ffd8" stroke-opacity=".75" stroke-width="1.6"/>
+
+      <!-- glossy swooshes over the hills -->
+      <path d="M-30 252C190 212 430 262 650 228S900 190 1010 206" fill="none" stroke="url(#swoosh)" stroke-width="3"/>
+      <path d="M-30 260C220 226 440 270 660 238S910 204 1010 218" fill="none" stroke="url(#swoosh)" stroke-width="1.2" opacity=".75"/>
+
+      <!-- daisies -->
+      <g>
+        <use href="#daisy" x="36" y="236" width="14" height="14"/>
+        <use href="#daisy" x="62" y="246" width="11" height="11"/>
+        <use href="#daisy" x="98" y="238" width="13" height="13"/>
+        <use href="#daisy" x="150" y="250" width="10" height="10"/>
+        <use href="#daisy" x="206" y="240" width="12" height="12"/>
+        <use href="#daisy" x="742" y="236" width="12" height="12"/>
+        <use href="#daisy" x="780" y="246" width="10" height="10"/>
+        <use href="#daisy" x="914" y="238" width="13" height="13"/>
+      </g>
+
+      <!-- bubbles -->
+      <g class="bubbles">
+        <use class="bob b2" href="#bubble" x="730" y="80" width="24" height="24"/>
+        <use class="bob b3" href="#bubble" x="902" y="44" width="62" height="62"/>
+        <use class="bob b2" href="#bubble" x="884" y="138" width="28" height="28"/>
+        <use class="bob b1" href="#bubble" x="640" y="112" width="18" height="18"/>
+        <use class="bob b3" href="#bubble" x="598" y="22" width="14" height="14"/>
+        <use class="bob b2" href="#bubble" x="546" y="172" width="32" height="32"/>
+        <use class="bob b1" href="#bubble" x="490" y="106" width="12" height="12"/>
+        <use class="bob b3" href="#bubble" x="948" y="196" width="18" height="18"/>
+      </g>
+
+      <!-- sparkles -->
+      <g fill="#fff">
+        <path d="M694 80l1.6-6.4L702 72l-6.4-1.6L694 64l-1.6 6.4L686 72l6.4 1.6z" opacity=".95"/>
+        <path d="M955 126l1.3-5.2 5.2-1.3-5.2-1.3-1.3-5.2-1.3 5.2-5.2 1.3 5.2 1.3z" opacity=".9"/>
+        <path d="M528 70l1-4 4-1-4-1-1-4-1 4-4 1 4 1z" opacity=".85"/>
+      </g>
+    </svg>
+
+    <!-- the time machine: the site's telephone booth floats in one of the bubbles of the sky. The
+         drawing above is decoration only; this layer has the same frame, so the bubble sits where
+         the others do, and holds nothing but the link. -->
+    <svg class="scene egg" viewBox="0 0 980 270" preserveAspectRatio="xMidYMid slice" focusable="false">
+      <a href="/time/" id="tm" aria-label="时光机：去别的年代看看"><title>时光机</title>
+        <g class="bob b1">
+          <use href="#i-booth" x="687" y="26" width="26" height="26" data-booth/>
+          <use class="glass" href="#bubble" x="676" y="16" width="48" height="48"/>
+          <circle class="ring" cx="700" cy="40" r="27" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 3"/>
+        </g>
+      </a>
+    </svg>
+
+    <div class="brand">
+      <h1 class="logo"><a href="#top" id="logo"></a><span class="beta">Beta</span></h1>
+      <p class="brand-zh" id="brand-zh"></p>
+      <p class="tagline" id="tagline"></p>
+    </div>
+
+    <nav class="capnav" id="nav" aria-label="栏目">
+      <a class="cap big on" href="#top">首页</a>
+      <a class="cap big" href="#research">研究</a>
+      <a class="cap big" href="#pubs">论文</a>
+      <a class="cap big" href="#seminar">讲座</a>
+      <a class="cap big" href="#people">成员</a>
+      <a class="cap big" href="#join">招生</a>
+      <a class="cap big" href="#others">其他</a>
+      <a class="rss-chip" id="nav-rss" href="#" title="订阅"><svg class="i" aria-hidden="true"><use href="#i-rss"/></svg>RSS</a>
+    </nav>
+  </header>
+
+  <div class="ticker" id="ticker" role="marquee" aria-label="公告"></div>
+
+  <div class="cols">
+    <main id="main"></main>
+    <aside id="side" aria-label="侧栏"></aside>
+  </div>
+
+  <footer class="foot" id="foot"></footer>
+</div>
+
+<noscript><p class="noscript">这一页在浏览器里从主页读取内容，需要 JavaScript。主页：<a href="/">shilingliang.com</a></p></noscript>
+</body>
+</html>

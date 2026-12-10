@@ -1,0 +1,50 @@
+<!doctype html>
+<!-- The model of core.js as plain HTML: every section and every entry, with no look at all.
+     It shows what a year has to lay out, and it is the shortest page that passes dev/check.mjs
+     (node dev/check.mjs dev/plain.html). Open http://localhost:4820/time/dev/plain.html
+     Its last line is a time machine, to try the booth's flight from the page of a stop:
+     ?here=2012 makes this page the stop of 2012 (1997 without it). -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>core.js, plain</title>
+<style>
+  body { font: 15px/1.5 system-ui, sans-serif; max-width: 760px; margin: 24px auto; padding: 0 16px; }
+  section { border-top: 2px solid #000; margin-top: 32px; }
+  article { border-top: 1px solid #ccc; padding: 8px 0; }
+  h3 { margin: 0; } code { color: #777; font-size: 12px; }
+  img { max-width: 160px; max-height: 160px; }
+  .e-lead { font-weight: 600; }
+</style>
+</head>
+<body>
+<main id="main">…</main>
+<script type="module">
+import { load, inner, esc, date, timeMachine } from "../core.js";
+const main = document.querySelector("#main");
+try {
+  const M = await load();
+  const entry = (e) => `<article id="${e.id}"><h3>${esc(e.title)}</h3><code>${e.id} · ${e.kind}${e.date ? " · " + date(e.date) : ""}</code>${inner(e)}${e.flags.gallery
+    ? `<p>${M.gallery.map((a) => `<img src="${esc(a.thumb)}" alt="${esc(a.alt)}" title="${esc(a.title)}"> ${esc(a.title)}`).join(" ")}</p>` : ""}</article>`;
+  const about = M.byId.about;
+  main.innerHTML = `<h1>${esc(M.contact.title)} · ${esc(M.contact.title_zh)}</h1><p>${esc(about.tagline)}</p>`
+    + M.sections.map((s) => `<section id="${s.id}"><h2>${esc(s.title)} · ${s.zh}</h2>${s.notice ? `<p><b>${esc(s.notice)}</b></p>` : ""}${s.lede_html}${s.about_html || ""}
+        ${(s.links || []).map((l) => `<p>${esc(l.label)}: <a href="${esc(l.url)}">${esc(l.text)}</a></p>`).join("")}
+        ${s.groups.length
+          ? s.groups.map((g) => `${g.title ? `<h3>${esc(g.title)}</h3>` : ""}${g.note ? `<p>${esc(g.note)}</p>` : ""}${g.entries.map(entry).join("")}`).join("")
+          : s.entries.map(entry).join("")}
+        ${s.outro_html}</section>`).join("")
+    + `<section><h2>友情链接</h2><p>${M.friends.map((f) => `<a href="${esc(f.url)}">${esc(f.name)}</a>`).join(" · ")}</p></section>
+       <footer><p>${esc(M.contact.address)} · <a href="mailto:${esc(M.contact.email)}">${esc(M.contact.email)}</a></p>
+       <p>${M.contact.links.map((l) => `<a href="${esc(l.url)}">${esc(l.title)}</a>`).join(" · ")} · stops: ${M.stops.map((s) => s.year).join(", ") || "none listed by the site"}</p>
+       <p><a id="tm" href="/time/">时光机</a></p></footer>`;
+  timeMachine(document.querySelector("#tm"), Number(new URLSearchParams(location.search).get("here")) || 1997, M);
+} catch (e) {
+  main.innerHTML = `<p>内容没有载入（${esc(e.message)}）。<a href="/">回到主页</a></p>`;
+  throw e;
+}
+</script>
+</body>
+</html>
