@@ -15,7 +15,8 @@
 //     a stop's page does not answer, or the timetable names the lab otherwise than the site;
 //   - a text of content.json (or a friend's name) is missing from a year's page, the page shows
 //     "undefined" or its own message that the content could not be read, or its time machine is
-//     not wired;
+//     not wired; a year that shows no content by design (NO_CONTENT: the far future) must show
+//     its answer instead;
 //   - a file the years load from the site cannot be fetched.
 // A year is opened as /time/<year>/?all, which puts every section and every entry on one page.
 // Exit status 2: it could not run (no Chrome, no preview). Needs Node 18 or later and Chrome.
@@ -30,6 +31,8 @@ const at = args.indexOf("--site");
 const SITE = at >= 0 ? args[at + 1] : "";
 const GIVEN = args.find((a) => /^https?:/.test(a));
 const asked = args.filter((a, i) => !/^https?:/.test(a) && a !== "--site" && !(at >= 0 && i === at + 1));
+// the stops' folders: one for each year, and future/ for the year still to come
+const STOP = /^(\d{4}|future)$/;
 const YEARS = asked.length ? asked : folders();
 const CHROME = [
   process.env.CHROME,
@@ -40,7 +43,7 @@ if (!CHROME) { console.error("Google Chrome not found; install it or set CHROME=
 if (at >= 0 && !(SITE && existsSync(SITE))) { console.error(`--site: no folder ${SITE || "given"} (build the site first)`); process.exit(2); }
 
 function folders() {
-  return readdirSync(HERE).filter((d) => /^\d{4}$/.test(d) && existsSync(`${HERE}/${d}/index.html`)).sort();
+  return readdirSync(HERE).filter((d) => STOP.test(d) && existsSync(`${HERE}/${d}/index.html`)).sort();
 }
 const problems = [];
 const fail = (line) => { problems.push(line); console.log("  FAIL  " + line); };
@@ -106,7 +109,8 @@ try {
   each("gallery", ["title"]);
   each("eras", ["year", "url", "sky"]);
   for (const e of C.eras || []) {
-    if (!/^\/time\/\d{4}\/$/.test(e.url) || Number(e.url.slice(6, 10)) !== Number(e.year)) fail(`content.json: stop ${e.year} has the address ${e.url}; it should be /time/${e.year}/`);
+    const future = e.url === "/time/future/" && Number(e.year) > new Date().getFullYear();
+    if (!future && (!/^\/time\/\d{4}\/$/.test(e.url) || Number(e.url.slice(6, 10)) !== Number(e.year))) fail(`content.json: stop ${e.year} has the address ${e.url}; it should be /time/${e.year}/ (or /time/future/ for a year still to come)`);
     if (!/^#[0-9a-f]{6}$/i.test(String(e.sky))) fail(`content.json: stop ${e.year} has the colour ${e.sky}; write it as "#rrggbb", in quotes, in the site's _data/eras.yml`);
   }
   if (problems.length === before) console.log("  ok    every field the years read is there, format 1");
@@ -130,9 +134,9 @@ try {
     console.log("the stops");
     const before3 = problems.length;
     const table = await fetch(BASE + "/time/").then((r) => r.text()).catch(() => "");
-    const rows = new Set([...table.matchAll(/href="\/time\/(\d{4})\/"/g)].map((m) => m[1]));
+    const rows = new Set([...table.matchAll(/href="\/time\/(\d{4}|future)\/"/g)].map((m) => m[1]));
     const dirs = new Set(folders());
-    const eras = new Set((C.eras || []).map((e) => String(e.year)));
+    const eras = new Set((C.eras || []).map((e) => String(e.url).replace(/^\/time\/|\/$/g, "")));
     for (const y of eras) {
       if (!dirs.has(y)) fail(`stop ${y} is in the site's eras.yml, but this repository has no folder ${y}/ (the booth would fly to a missing page)`);
       if (!rows.has(y)) fail(`stop ${y} is in the site's eras.yml, but the timetable (index.html) has no row for it`);
@@ -185,10 +189,15 @@ try {
 
   // the years that list no friends' names: the forum's friend-link box holds the site alone
   const NO_FRIENDS = new Set(["2012"]);
+  // the stops that show none of the content by design: the future answers every question with
+  // 42, and with ?all it shows that answer at once (future/app.js)
+  const NO_CONTENT = new Set(["future"]);
+  // the year a stop's time machine flies from: its folder's name, or for future/ its year in eras
+  const yearOf = (d) => (/^\d{4}$/.test(d) ? d : String(((C.eras || []).find((e) => e.url === `/time/${d}/`) || {}).year || ""));
   // what a year shows when it could not read the content
   const BROKEN = ["could not be read", "内容没有载入", "暂时读取不到"];
   for (const y of YEARS) {
-    const year = /^\d{4}$/.test(y);
+    const year = STOP.test(y);
     // Chrome may end with a non-zero status once its time budget runs out while the page is
     // still busy (a live figure, an animation); what counts is the document it printed.
     const run = spawnSync(CHROME, ["--headless=new", "--disable-gpu", "--hide-scrollbars", "--virtual-time-budget=9000", "--dump-dom", `${BASE}/time/${year ? y + "/" : y}?all`],
@@ -197,9 +206,12 @@ try {
     console.log(y);
     if (!/<\/html>\s*$/i.test(dom)) { fail(`${y}: the page could not be opened (${run.error ? run.error.message : "status " + run.status})`); continue; }
     const page = words(dom.replace(/<(script|style|svg)[\s\S]*?<\/\1>/gi, " "));
-    const asks = NO_FRIENDS.has(y) ? want.filter(([label]) => label !== "friends' link") : want;
+    const asks = NO_CONTENT.has(y) ? [] : NO_FRIENDS.has(y) ? want.filter(([label]) => label !== "friends' link") : want;
     const missing = asks.filter(([, w]) => !page.includes(w));
-    if (missing.length) fail(`${y}: ${missing.length} of ${asks.length} texts of content.json${NO_FRIENDS.has(y) ? "" : " and the friends' links"} are missing from the page`);
+    if (NO_CONTENT.has(y)) {
+      if (/<p\b[^>]*\bid="answer"[^>]*>\s*42\s*<\/p>/.test(dom)) console.log("  ok    no content, by design; it gives its answer, 42");
+      else fail(`${y}: with ?all the page should show its answer, 42, and does not (see ${y}/app.js)`);
+    } else if (missing.length) fail(`${y}: ${missing.length} of ${asks.length} texts of content.json${NO_FRIENDS.has(y) ? "" : " and the friends' links"} are missing from the page`);
     else console.log(`  ok    ${asks.length}/${asks.length} texts of content.json${NO_FRIENDS.has(y) ? "" : " and the friends' links"} are on the page`);
     for (const [label, w] of missing.slice(0, 30)) console.log(`        missing  ${label}: ${w.slice(0, 100)}${w.length > 100 ? "…" : ""}`);
     if (missing.length > 30) console.log(`        … and ${missing.length - 30} more`);
@@ -208,8 +220,9 @@ try {
     const broken = BROKEN.find((b) => page.includes(b));
     if (broken) fail(`${y}: the page says it could not read the content ("${broken}")`);
     if (year) {
-      const wired = [...dom.matchAll(/<(?:a|svg:a)\b[^>]*>/g)].some((m) => m[0].includes("data-stops=") && m[0].includes(`data-here="${y}"`));
-      if (!wired) fail(`${y}: its time machine is not wired (no link with data-stops and data-here="${y}"; see timeMachine() in core.js, or in 2007/aero.js)`);
+      const here = yearOf(y);
+      const wired = [...dom.matchAll(/<(?:a|svg:a)\b[^>]*>/g)].some((m) => m[0].includes("data-stops=") && (here ? m[0].includes(`data-here="${here}"`) : /data-here="\d+"/.test(m[0])));
+      if (!wired) fail(`${y}: its time machine is not wired (no link with data-stops and data-here="${here || "its year"}"; see timeMachine() in core.js, or in 2007/aero.js)`);
     }
   }
 

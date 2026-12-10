@@ -1,0 +1,139 @@
+/* The future (index.html). A room of pale stone under a round opening of light, and a
+   field for a question. The room's colour is what the page paints first; the stop's `sky` in the
+   site's _data/eras.yml is the same colour, so that the flight ends without a flash.
+   States, set by app.js on <html>: .thinking (the light swells, the room dims a little) and
+   .answered (the answer stands in the light). */
+
+:root {
+  --stone: #e8e6e0;                 /* the room; = `sky` of the future in the site's _data/eras.yml */
+  --ink: #17181c;
+  --hush: rgba(23, 24, 28, 0.42);   /* the field's hint */
+  --line: rgba(23, 24, 28, 0.2);    /* the field's line */
+  --blue: #1f4fd8;                  /* the site's blue: the booth under the pointer */
+  --d: min(78vw, 54vh, 460px);      /* the opening's diameter */
+  --sans: "Inter", "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+}
+@supports (height: 1svh) { :root { --d: min(78vw, 54svh, 460px); } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  background: var(--stone); color: var(--ink);
+  font: 300 17px/1.5 var(--sans); letter-spacing: 0.005em;
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
+}
+body { margin: 0; }
+::selection { background: rgba(23, 24, 28, 0.12); }
+:focus-visible { outline: 1px solid var(--ink); outline-offset: 5px; }
+
+main {
+  position: relative; isolation: isolate;
+  min-height: 100vh; min-height: 100svh;
+  display: grid; grid-template-rows: minmax(0, 1fr) auto auto; justify-items: center;
+  padding: 0 24px;
+  background: radial-gradient(130% 85% at 50% 36%, #f1f0eb 0%, var(--stone) 52%, #dddbd4 100%);
+  overflow: hidden; overflow: clip;   /* the opening's light is wider than a phone: never wider than the page */
+}
+main::before {                      /* the room dims a little while the light swells */
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: #4a463b; opacity: 0;
+  transition: opacity 6s ease;
+}
+.thinking main::before { opacity: 0.1; transition-duration: 2.4s; }
+
+/* ---------------------------------------------------------------- the opening */
+.opening {
+  position: relative; isolation: isolate; align-self: center;
+  width: var(--d); height: var(--d); border-radius: 50%;
+  margin-top: clamp(32px, 7vh, 88px);
+  background: #eaf1f8 linear-gradient(rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.7));
+  animation: dawn 2.2s cubic-bezier(0.2, 0.6, 0.2, 1) backwards, sky 120s ease-in-out 2.2s infinite alternate;
+}
+.opening::before {                  /* its light on the ceiling round it */
+  content: ""; position: absolute; inset: calc(var(--d) * -0.55); z-index: -1; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.2) 62%, rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+@keyframes dawn { from { opacity: 0; transform: scale(0.985); } }
+@keyframes sky {                    /* the sky beyond turns, very slowly, paler towards the foot */
+  0% { background-color: #eaf1f8; }
+  35% { background-color: #f0ecf6; }
+  70% { background-color: #f6eee7; }
+  100% { background-color: #eaf3f0; }
+}
+.glow {                             /* the light that swells when a question comes */
+  position: absolute; inset: 0; border-radius: 50%; background: #fff; opacity: 0;
+  box-shadow: 0 0 calc(var(--d) * 0.22) calc(var(--d) * 0.06) rgba(255, 255, 255, 0.95), 0 0 calc(var(--d) * 0.6) calc(var(--d) * 0.1) rgba(255, 255, 255, 0.5);
+  transition: opacity 6s ease;
+}
+.thinking .glow { opacity: 1; transition: opacity 2.4s cubic-bezier(0.45, 0, 0.25, 1); }
+.answered .glow { opacity: 0.6; }
+
+.answer {
+  position: absolute; inset: 0; margin: 0;
+  display: grid; place-items: center;
+  font-weight: 200; font-size: calc(var(--d) * 0.4); line-height: 1; letter-spacing: -0.035em;
+  color: var(--ink);
+  visibility: hidden; opacity: 0; filter: blur(calc(var(--d) * 0.035)); transform: scale(1.04);
+  transition: opacity 0.7s ease, filter 0.7s ease, transform 0.7s ease, visibility 0s 0.7s;
+}
+.answered .answer, .answer:target {
+  visibility: visible; opacity: 1; filter: blur(0); transform: none;
+  transition: opacity 1.8s ease, filter 1.8s cubic-bezier(0.2, 0.6, 0.2, 1), transform 2.4s cubic-bezier(0.2, 0.6, 0.2, 1), visibility 0s;
+}
+
+/* ---------------------------------------------------------------- the field */
+.ask {
+  position: relative; width: min(540px, 100%);
+  margin: clamp(32px, 8vh, 92px) 0 0;
+  border-bottom: 1px solid var(--line);
+  transition: border-color 0.6s ease;
+  animation: appear 1.2s ease 1.1s backwards;
+}
+.ask:focus-within { border-bottom-color: rgba(23, 24, 28, 0.42); }
+.ask input {
+  display: block; width: 100%; margin: 0; padding: 10px 46px 12px;
+  border: 0; border-radius: 0; background: transparent; outline: none;
+  -webkit-appearance: none; appearance: none;
+  font: inherit; font-size: 1.125rem; letter-spacing: 0.01em; text-align: center;
+  color: var(--ink); caret-color: var(--ink);
+}
+.ask input::placeholder { color: var(--hush); letter-spacing: 0.06em; opacity: 1; transition: color 0.3s ease; }
+.ask input:focus::placeholder { color: transparent; }   /* the caret waits alone in the middle */
+.ask button {
+  position: absolute; right: 0; top: 50%; translate: 0 -50%;
+  width: 34px; height: 34px; margin: 0; padding: 0;
+  display: grid; place-items: center;
+  border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--ink);
+  cursor: pointer; opacity: 0.35;
+  transition: opacity 0.4s ease, border-color 0.4s ease, background-color 0.4s ease;
+}
+.typed .ask button, .ask button:hover, .ask button:focus-visible { opacity: 1; border-color: rgba(23, 24, 28, 0.5); }
+.ask button:hover { background-color: rgba(255, 255, 255, 0.55); }
+.ask button svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+
+.rising {                           /* the question on its way up (app.js) */
+  position: fixed; z-index: 3; margin: 0; pointer-events: none;
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: center;
+  font-size: 1.125rem; letter-spacing: 0.01em; color: var(--ink);
+}
+
+/* ---------------------------------------------------------------- the time machine */
+.tm {
+  display: block; width: 22px; height: 22px;
+  margin: clamp(36px, 10vh, 110px) 0 calc(20px + env(safe-area-inset-bottom));
+  color: #7d879c; opacity: 0.45;
+  transition: opacity 0.8s ease, color 0.8s ease;
+  animation: appear 1.6s ease 2s backwards;
+}
+.tm:hover, .tm:focus-visible { opacity: 1; color: var(--blue); transition-duration: 0.3s; }
+.coming .tm { opacity: 0; }        /* while the booth comes out of the answer (approach.js) */
+.tm svg { display: block; width: 100%; height: 100%; fill: currentColor; }
+
+@keyframes appear { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .opening, .ask, .tm { animation: none; }
+  main::before, .glow, .answer { transition-duration: 0.2s !important; transition-delay: 0s !important; }
+  .answer { filter: none; transform: none; }
+}

@@ -32,7 +32,7 @@
     <text x="178" y="180">论文、新闻、讲座、招生、成员</text>
     <rect x="44" y="196" width="352" height="30" rx="8" fill="#fff" stroke="#c6d8f0"/>
     <text x="56" y="216" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="13" fill="#1d4f8f">_data/eras.yml</text>
-    <text x="178" y="216">时光机的四站：年份、地址、颜色</text>
+    <text x="178" y="216">时光机的各站：年份、地址、颜色</text>
     <rect x="44" y="232" width="352" height="30" rx="8" fill="#fff" stroke="#c6d8f0"/>
     <text x="56" y="252" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="13" fill="#1d4f8f">assets/js/</text>
     <text x="178" y="252">电话亭的飞行、主页的动图</text>
@@ -51,8 +51,8 @@
   <text x="836" y="131" font-size="12.5" fill="#fbe3cc" text-anchor="end">Shiling42/time · 公开</text>
   <g font-size="13.5" fill="#33404d">
     <rect x="484" y="160" width="352" height="30" rx="8" fill="#fff" stroke="#efcfaa"/>
-    <text x="496" y="180" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="13" fill="#9a4d0c">1993/ 1997/ 2007/ 2012/</text>
-    <text x="690" y="180">四个年代的外观</text>
+    <text x="496" y="180" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="12" fill="#9a4d0c">1993/ 1997/ 2007/ 2012/ future/</text>
+    <text x="740" y="180">各站的外观</text>
     <rect x="484" y="196" width="352" height="30" rx="8" fill="#fff" stroke="#efcfaa"/>
     <text x="496" y="216" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="13" fill="#9a4d0c">core.js · 2007/aero.js</text>
     <text x="690" y="216">读内容、排版</text>

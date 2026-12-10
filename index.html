@@ -49,6 +49,8 @@
   .n { font-size: var(--fs-l); letter-spacing: -0.019em; line-height: 1.24; }
   .n .zh { color: var(--ink-2); margin-left: 0.6em; }
   .go { color: var(--ink-3); font-size: 0.875rem; }
+  .far { display: inline-block; filter: blur(0.24em); }   /* the future: a year that cannot be read */
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   li a:hover .go, li a:hover .zh { color: var(--red); }
   .note { color: var(--ink-2); font-size: 0.875rem; line-height: 1.43; margin: 24px 0 0; max-width: 40em; }
   .note .zh { display: block; margin-top: 4px; font-size: 0.8125rem; }
@@ -64,14 +66,15 @@
 <main>
   <svg class="sign" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6.3 5.4A7.4 7.4 0 0 1 17.7 5.4M5.4 5.4H18.6M6.7 5.4V21.3M17.3 5.4V21.3M5.4 21.3H18.6M6.7 8.1H17.3M9 10H15V18.6H9ZM12 10V18.6M9 14.3H15"/></svg>
   <h1>Time machine<span class="zh" lang="zh-CN">时光机</span></h1>
-  <p class="lede">This site as it would have been published in earlier years, each time in the form that marked the web of its day. Every stop reads the site’s content when it opens, so all of them say what the site says now.</p>
-  <p class="zh" lang="zh-CN">本站在更早年代的样子，每一站都是那个年代最有代表性的网页形态。每一站打开时都从主页读取内容，与主页同步。</p>
+  <p class="lede">This site as it would have been published in earlier years, each time in the form that marked the web of its day, and once in the future. Each earlier year reads the site’s content when it opens, so it says what the site says now. In the future only a field for a question is left.</p>
+  <p class="zh" lang="zh-CN">本站在更早年代的样子，每一站都是那个年代最有代表性的网页形态；还有一站在未来。更早的每一站打开时都从主页读取内容，与主页同步；未来只剩下一个提问框。</p>
   <ol id="stops">
     <li><a href="/time/1993/"><span class="y">1993</span><span class="n">The first web<span class="zh" lang="zh-CN">最早的网页</span></span><span class="go">/time/1993/</span></a></li>
     <li><a href="/time/1997/"><span class="y">1997</span><span class="n">A group’s home page<span class="zh" lang="zh-CN">课题组主页</span></span><span class="go">/time/1997/</span></a></li>
     <li><a href="/time/2007/"><span class="y">2007</span><span class="n">A blog<span class="zh" lang="zh-CN">博客</span></span><span class="go">/time/2007/</span></a></li>
     <li><a href="/time/2012/"><span class="y">2012</span><span class="n">A forum<span class="zh" lang="zh-CN">论坛</span></span><span class="go">/time/2012/</span></a></li>
     <li><a href="/"><span class="y">Now</span><span class="n">This site<span class="zh" lang="zh-CN">现在的主页</span></span><span class="go">/</span></a></li>
+    <li><a href="/time/future/"><span class="y"><span class="far" aria-hidden="true">2042</span><span class="sr">A year to come</span></span><span class="n">The last page<span class="zh" lang="zh-CN">最后的网页</span></span><span class="go">/time/future/</span></a></li>
   </ol>
   <p class="note">The telephone booth at the foot of every page flies to one of these at random, and to each of them once before any of them again. From each stop it flies on.
     <span class="zh" lang="zh-CN">每一页底部的蓝色电话亭会随机飞到其中一站，每站都去过一次之后才会重复；到站后还可以接着飞。</span></p>

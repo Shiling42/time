@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- The future: the site in a year still to come, which is never named (its year in the site's
+     _data/eras.yml sets the length of the flight, which draws it out of focus). Of the site nothing is
+     left but a round opening of light and a field for a question. Whatever is asked, the answer is
+     42: that is the design, so never connect the field to anything that really answers. The page
+     shows none of the site's content; it reads /content.json only for the stops of its time
+     machine, a small faint telephone booth at the foot of the page. A question stays in the page: it is neither sent anywhere nor kept.
+     Without JavaScript the form still answers: it opens #answer, and style.css shows the answer
+     as the target. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light">
+<title>?</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23e8e6e0'/%3E%3Ccircle cx='12' cy='12' r='6.5' fill='%23ffffff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <div class="opening" id="opening">
+    <div class="glow" aria-hidden="true"></div>
+    <p class="answer" id="answer" aria-live="polite">42</p>
+  </div>
+  <form class="ask" id="ask" action="#answer" autocomplete="off">
+    <input id="q" type="text" placeholder="Ask your question" aria-label="Ask your question" maxlength="300" enterkeyhint="send" spellcheck="false">
+    <button type="submit" aria-label="Ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18.5V6M6.8 11.2 12 6l5.2 5.2"/></svg></button>
+  </form>
+  <a class="tm" id="tm" href="/time/" aria-label="Time machine" title="Time machine"><svg viewBox="0 0 24 24" data-booth aria-hidden="true"><path fill-rule="evenodd" d="M6.3 5.4A7.4 7.4 0 0 1 17.7 5.4H18.6V6.6H17.3V20.1H18.6V21.3H5.4V20.1H6.7V6.6H5.4ZM9 9.4H15V18.4H9ZM11.6 9.4H12.4V13.5H15V14.3H12.4V18.4H11.6V14.3H9V13.5H11.6Z"/></svg></a>
+</main>
+</body>
+</html>

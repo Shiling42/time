@@ -124,5 +124,5 @@
     <text x="724" y="663" font-size="12" fill="#8a4a43">先推主站，再推 time</text>
   </g>
 
-  <text x="30" y="702" font-size="12.5" fill="#7a828d">主站 = shiling42.github.io（内容）　　time = Shiling42/time（四个年代的外观）　　两个仓库之间只靠 content.json 的字段名相连</text>
+  <text x="30" y="702" font-size="12.5" fill="#7a828d">主站 = shiling42.github.io（内容）　　time = Shiling42/time（各站的外观）　　两个仓库之间只靠 content.json 的字段名相连</text>
 </svg>
