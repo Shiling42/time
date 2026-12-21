@@ -428,7 +428,8 @@ export function marks(lines, lang = "en") {
 
 // ------------------------------------------------------------------ the time machine
 // The telephone booth of the site's footer flies between the years. A link of a year's page
-// becomes one: a click picks another stop (another year, or the present) and flies there. The
+// becomes one: a click picks another stop (another year, or the present) and flies there, mostly
+// along the main line (`thread`; the site's assets/js/modules/timemachine.js draws it). The
 // stops are the site's list (content.json `eras`) and the flight is the site's own script, so
 // every year travels the same way. Without that list, or without JavaScript, the link leads to
 // the timetable of all years.
@@ -437,7 +438,7 @@ export function timeMachine(link, here, M) {
   if (!link) return;
   if (!link.getAttribute("href")) link.setAttribute("href", "/time/");
   if (!M.stops.length) return;
-  const stops = [...M.stops.map((s) => ({ year: s.year, url: s.url, sky: s.sky })), { year: thisYear, url: "/", sky: "#ffffff" }];
+  const stops = [...M.stops.map((s) => ({ year: s.year, url: s.url, sky: s.sky, thread: s.thread, hard: s.hard })), { year: thisYear, url: "/", sky: "#ffffff" }];
   link.dataset.stops = JSON.stringify(stops);
   link.dataset.here = String(here);
   import("/assets/js/modules/timemachine.js").then((m) => m.default(link)).catch((e) => console.warn("time machine:", e));
