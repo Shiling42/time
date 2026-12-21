@@ -82,7 +82,7 @@ grep -rn 字段名 --exclude-dir=research .
 
 `future/` 是一个房间：上方一个圆形的光，下面一行提问框（"Ask your question"）和发送按钮。
 
-- 无论问什么，回答都是 42。这是设计，不是缺陷：不要"修好"它，也不要把它接到任何真正回答问题的服务上。问题不发送到任何地方，也不保存。42 用的是主站的 Inter（细体）。
+- 无论问什么，回答都是 42。这是设计，不是缺陷：不要"修好"它，也不要把它接到任何真正回答问题的服务上。每个问题作为访问统计的事件 `ask` 发给 Google Analytics（见下面的"访问统计"），此外不发送到任何地方，也不保存。42 用的是主站的 Inter（细体）。
 - 按回车或点发送按钮后，问题升进光里，光亮起来，房间暗一点，大约三秒后 42 从光里浮现，标签页标题从"?"变成"42"。空的提问不作答。
 - 42 出现后，读者如果不再打字，过大约四秒（`future/app.js` 开头的 `STARE`），4 和 2 中间冒出一个蓝点：远处的电话亭。它是这一页自己画的（`future/approach.js`），远近始终是同一幅图，门上的玻璃格从里面亮着。它笔直地朝读者冲过来，先稳后快，途中像重型飞船穿过一小团乱流那样晃一下：向一边倾，再小小地倾回来，然后稳稳地冲到面前。它正面撞过来：门的中心对准屏幕中心，竖直的门越来越大，直到整扇门盖满屏幕，玻璃格里的光变成白色，出现今年的年份，然后打开现在的主页。再打字、再提问或按 Esc，它就不来；系统开了"减少动态效果"时它不出现。
 - 没有 JavaScript 时表单照样给出 42：它打开 `#answer`，由 `style.css` 显示。提问框没有 `name`，所以问题不会出现在地址里。
@@ -90,7 +90,7 @@ grep -rn 字段名 --exclude-dir=research .
 
 ## 新增或去掉一年
 
-1. 在这里新建文件夹 `<年份>/`（`index.html`、`style.css`、`app.js`；只有未来一站的文件夹叫 `future/`），页面支持 `?all`（全部展开），并藏一台时光机：一个链接，交给 `core.js` 的 `timeMachine()`。
+1. 在这里新建文件夹 `<年份>/`（`index.html`、`style.css`、`app.js`；只有未来一站的文件夹叫 `future/`），页面支持 `?all`（全部展开），`<head>` 里载入访问统计（`<script src="/time/ga.js"></script>`），并藏一台时光机：一个链接，交给 `core.js` 的 `timeMachine()`。
 2. 在时刻表 `index.html` 里加一行；在这份 README 开头的表格和"时光机怎么飞"的清单里加上这一年。如果这一年不列朋友的名字，把年份加进 `dev/check.mjs` 的 `NO_FRIENDS`；不显示内容的一站（像 `future`）加进 `NO_CONTENT`；只用普通字符、只显示一部分内容的一站（像 1981、1985）加进 `PLAIN`，并在 `PLAIN_SHOWS` 里写明它显示哪些文字。
 3. 运行 `node dev/check.mjs`，没有问题再发布这个仓库。
 4. 在主站 `_data/eras.yml` 加一条（`sky` 写成带引号的 `"#rrggbb"`，填这一页首屏的颜色），并在主站的 `_docs/design-manual.md` 7.19 和 `_docs/maintenance.md` 第 5 节的年份清单里加上它；发布主站。
@@ -109,7 +109,7 @@ grep -rn 字段名 --exclude-dir=research .
 node dev/check.mjs
 ```
 
-它自己开一个本机预览，对照线上主站的 `content.json` 检查，最后关掉预览。它会核对：`content.json` 有没有这里要读的字段；`links.json` 写得对不对；主站列的站点、这里的年份文件夹和时刻表是否一致；每一年的页面上是否有 `content.json` 的全部文字（未来一站不显示内容，要显示 42；1981 和 1985 只核对它们显示的那部分）、有没有露出 `undefined`、时光机接上没有；主站的时光机脚本、动图、字体和 2007 的曲子取不取得到。最后一行写"All checks passed."才算通过；有问题它会一条条说明。
+它自己开一个本机预览，对照线上主站的 `content.json` 检查，最后关掉预览。它会核对：`content.json` 有没有这里要读的字段；`links.json` 写得对不对；主站列的站点、这里的年份文件夹和时刻表是否一致；每一年的页面上是否有 `content.json` 的全部文字（未来一站不显示内容，要显示 42；1981 和 1985 只核对它们显示的那部分）、有没有露出 `undefined`、时光机接上没有、载入访问统计（`ga.js`）没有；主站的时光机脚本、动图、字体和 2007 的曲子取不取得到。最后一行写"All checks passed."才算通过；有问题它会一条条说明。
 
 改了主站 `content.json` 的字段时，先在主站本机构建（`_site` 文件夹），再对照它检查：
 
@@ -144,6 +144,7 @@ node dev/shot.mjs "http://localhost:4820/time/1997/" shot.png --phone   # 截图
 | `1985/` | 电子公告板：`index.html`、`style.css`、`app.js`（拨号、屏幕、菜单、字符画电话亭） |
 | `future/` | 未来：`index.html`、`style.css`、`app.js`（问什么都回答 42）、`approach.js`（从 42 里飞出来接人回现在的电话亭） |
 | `2007/` | 博客：`index.html`、`aero.css`、`aero.js`（读取内容并排版）、`retro.js`（日期、计数、月历、音乐盒、动图）、`aurora.svg`（天空）、`music/` |
+| `ga.js` | 访问统计（Google Analytics），每一页都在 `<head>` 里载入 |
 | `links.json` | 友情链接，各年共用 |
 | `docs/` | 上面的三张图 |
 | `dev/check.mjs` | 发布前的检查（见上） |
@@ -152,6 +153,15 @@ node dev/shot.mjs "http://localhost:4820/time/1997/" shot.png --phone   # 截图
 | `dev/plain.html` | 不带样式、列出整个内容模型的页面 |
 | `.nojekyll` | 让 GitHub Pages 原样发布这些文件 |
 | `CLAUDE.md` | 给接手维护的 AI 的简要说明 |
+
+## 访问统计
+
+每一页（七站和时刻表）都在 `<head>` 里载入 `ga.js`，和主站记在同一个 Google Analytics（GA4）账户里，统计 ID 和主站 `_config.yml` 的 `google_analytics` 一样，两边要一起改。这是主人 2026 年 12 月 21 日的决定，也是"不从别的网站加载任何东西"的唯一例外，做法和主站的 `_includes/site/analytics.html` 相同：
+
+- 只在 shilingliang.com 上统计。本机预览（`dev/serve.mjs`、`dev/check.mjs`）什么都不记，也不向 Google 请求任何东西。
+- Google 的脚本在页面载入完之后才请求，所以不会拖慢页面；在大陆它被屏蔽，那些访问记不到。
+- 广告相关的存储和个性化都关掉了。
+- 未来一站每次提问发一个事件 `ask`，参数 `question` 是问题的文字（`future/app.js` 的 `count()`）：发送前把邮箱和电话号码换成 `[email]`、`[phone]`，因为 Google Analytics 不允许收这类信息；它只保留前 100 个字符。要在报表里看到问题，`question` 要在 Google Analytics 的 Admin → Custom definitions 里登记为事件范围的自定义维度，然后在 Explore 里按它列表。
 
 ## 2007 年博客的音乐盒
 
@@ -162,7 +172,7 @@ node dev/shot.mjs "http://localhost:4820/time/1997/" shot.png --phone   # 截图
 - 页面不含主站内容，主站文字一字不改；加上去的只是"家具"。
 - 不编造事实和数字：计数要么是内容本身的真实数量，要么是本机浏览器自己的记录，并且写明。
 - 不用任何真实产品或机构的名称、标志；图标和装饰都自己画。
-- 不从别的网站加载任何东西（字体、图片、脚本）。
+- 不从别的网站加载任何东西（字体、图片、脚本）。唯一的例外是访问统计（Google Analytics，见"访问统计"），和主站一样。
 - 页面要求搜索引擎不收录（`noindex`），让搜索结果里出现的是主站。
 - 键盘可用，手机上不横向滚动，尊重"减少动态效果"。
 

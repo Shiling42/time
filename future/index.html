@@ -4,7 +4,7 @@
      left but a round opening of light and a field for a question. Whatever is asked, the answer is
      42: that is the design, so never connect the field to anything that really answers. The page
      shows none of the site's content; it reads /content.json only for the stops of its time
-     machine, a small faint telephone booth at the foot of the page. A question stays in the page: it is neither sent anywhere nor kept.
+     machine, a small faint telephone booth at the foot of the page. A question is counted with the site's statistics (/time/ga.js, Google Analytics), as the event "ask" (app.js), and goes nowhere else.
      Without JavaScript the form still answers: it opens #answer, and style.css shows the answer
      as the target. -->
 <html lang="en">
@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="style.css">
 <script type="module" src="app.js"></script>
+<script src="/time/ga.js"></script>
 </head>
 <body>
 <main>

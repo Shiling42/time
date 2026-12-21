@@ -1,6 +1,8 @@
 // The future (index.html, style.css). A question rises from the field into the opening,
 // the light swells, and the answer comes out of it: 42, whatever was asked. That is the design;
-// never connect the field to anything that really answers. Nothing that is asked is sent or kept.
+// never connect the field to anything that really answers. Each question is counted with the
+// site's statistics (../ga.js, Google Analytics) as the event "ask" (count(), below); nothing
+// else is done with it.
 // A reader may then sit and look at the answer. If nothing else happens for a while (STARE), a
 // dot comes out of the middle of the 42: the telephone booth, far away, which nears, swaying, and
 // takes the reader back to the present site (approach.js).
@@ -73,6 +75,19 @@ function rise(question) {
     .finished.then(() => q.remove(), () => q.remove());
 }
 
+// the question, as the event "ask" of the site's statistics (../ga.js; nothing on a local preview,
+// where window.gtag is not defined). Its parameter `question` is registered in Google Analytics as
+// a custom dimension. Email addresses and phone numbers are taken out first, since Google
+// Analytics may not receive them, and Google Analytics keeps 100 characters of a parameter.
+function count(question) {
+  if (typeof window.gtag !== "function") return;
+  const q = question
+    .replace(/[^\s@]+@[^\s@]+\.[^\s@]+/g, "[email]")
+    .replace(/\+?\d[\d\s().-]{6,}\d/g, "[phone]")
+    .slice(0, 100);
+  window.gtag("event", "ask", { question: q });
+}
+
 let busy = false, composing = false;
 // the Enter that ends a composition (Chinese, Japanese) is not yet the question
 input.addEventListener("compositionstart", () => { composing = true; });
@@ -90,6 +105,7 @@ form.addEventListener("submit", async (e) => {
   if (busy) return;
   busy = true;
   clearTimeout(stare);
+  count(question);
   rise(question);
   input.value = "";
   typed();

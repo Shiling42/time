@@ -15,7 +15,8 @@
 //     a stop's page does not answer, or the timetable names the lab otherwise than the site;
 //   - a text of content.json (or a friend's name) is missing from a year's page, the page shows
 //     "undefined" or its own message that the content could not be read, or its time machine is
-//     not wired; a year that shows no content by design (NO_CONTENT: the far future) must show
+//     not wired, or it (or the timetable) does not load the statistics, /time/ga.js; a year
+//     that shows no content by design (NO_CONTENT: the far future) must show
 //     its answer instead; a year of plain characters before the web (PLAIN: 1981, 1985) is
 //     checked for the part of the content it shows, as such a terminal printed it;
 //   - a file the years load from the site cannot be fetched.
@@ -46,6 +47,8 @@ if (at >= 0 && !(SITE && existsSync(SITE))) { console.error(`--site: no folder $
 function folders() {
   return readdirSync(HERE).filter((d) => STOP.test(d) && existsSync(`${HERE}/${d}/index.html`)).sort();
 }
+// every page at /time/ loads the statistics (ga.js) in its <head>
+const counted = (html) => /<head>[\s\S]*<script src="\/time\/ga\.js"><\/script>[\s\S]*<\/head>/i.test(html);
 const problems = [];
 const fail = (line) => { problems.push(line); console.log("  FAIL  " + line); };
 
@@ -150,6 +153,7 @@ try {
     for (const y of dirs) if (!rows.has(y)) fail(`folder ${y}/ has no row in the timetable (index.html)`);
     for (const y of rows) if (!dirs.has(y)) fail(`the timetable has a row for ${y}, but there is no folder ${y}/`);
     for (const y of dirs) if (!eras.has(y)) console.log(`  note  ${y}/ is not yet a stop of the site (add it to the site's _data/eras.yml once this repository is published)`);
+    if (!counted(table)) fail("the timetable (index.html) does not load the statistics: add <script src=\"/time/ga.js\"></script> to its <head>");
     if (!table.includes(C.site.title) || !table.includes(C.site.title_zh)) fail(`the timetable (index.html) does not name the lab as the site does: "${C.site.title}" and "${C.site.title_zh}"`);
     if (problems.length === before3) console.log(`  ok    ${eras.size} stops: folders, timetable and the site's list agree`);
   }
@@ -242,6 +246,7 @@ try {
       const here = yearOf(y);
       const wired = [...dom.matchAll(/<(?:a|svg:a)\b[^>]*>/g)].some((m) => m[0].includes("data-stops=") && (here ? m[0].includes(`data-here="${here}"`) : /data-here="\d+"/.test(m[0])));
       if (!wired) fail(`${y}: its time machine is not wired (no link with data-stops and data-here="${here || "its year"}"; see timeMachine() in core.js, or in 2007/aero.js)`);
+      if (!counted(dom)) fail(`${y}: the page does not load the statistics: add <script src="/time/ga.js"></script> to its <head>`);
     }
   }
 
